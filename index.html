@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,10 +17,10 @@
    TYPE Outfit throughout
    LAYOUT collapsible sidebar + content; off-canvas menu on phone */
 :root{color-scheme:light dark;
---card:light-dark(#ffffff,#131c30);--soft:light-dark(#f3f6fc,#182237);--line:light-dark(#e2e8f3,#273552);
---ink:light-dark(#0f1830,#e6ebf5);--mute:light-dark(#5d6a86,#97a3bb);--brand:light-dark(#04375f,#e9eefb);
---blue:#2f6bea;--blue2:light-dark(#e6efff,rgba(96,150,255,.16));--act:light-dark(#0f1a3a,#e6ebf5);
---yel:#f2e95a;--actink:light-dark(#ffffff,#0b1220);--field:light-dark(#ffffff,#0e1628);--bluet:light-dark(#2f6bea,#9cbcff);--grnt:light-dark(#1f9d63,#62d39d);--ambt:light-dark(#c98a10,#f3c35a);--redt:light-dark(#e5484d,#ff8f92);--shellb:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.07));--red:#e5484d;--red2:light-dark(#fdecec,rgba(255,110,115,.15));--grn:#1f9d63;--grn2:light-dark(#e4f6ec,rgba(60,200,130,.14));--amb:#e9a21b;--amb2:light-dark(#fdf3dc,rgba(243,195,90,.15));
+--card:light-dark(#ffffff,#15243e);--soft:light-dark(#f3f6fc,#1d3052);--line:light-dark(#e2e8f3,#22375c);
+--ink:light-dark(#0f1830,#e8edf7);--mute:light-dark(#5d6a86,#8f9cb6);--brand:light-dark(#04375f,#e9eefb);
+--blue:#2f6bea;--blue2:light-dark(#e6efff,rgba(56,103,252,.18));--act:light-dark(#0f1a3a,#1a2d58);
+--yel:#f2e95a;--actink:light-dark(#ffffff,#ffffff);--field:light-dark(#ffffff,#0b1424);--bluet:light-dark(#2f6bea,#88a2fc);--grnt:light-dark(#1f9d63,#62d39d);--ambt:light-dark(#c98a10,#f3c35a);--redt:light-dark(#e5484d,#ff8f92);--shellb:light-dark(rgba(255,255,255,.5),#22375c);--red:#e5484d;--red2:light-dark(#fdecec,rgba(255,110,115,.15));--grn:#1f9d63;--grn2:light-dark(#e4f6ec,rgba(60,200,130,.14));--amb:#e9a21b;--amb2:light-dark(#fdf3dc,rgba(243,195,90,.15));
 --gbody:radial-gradient(900px 520px at 12% -5%,rgba(255,255,255,.55),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(242,233,90,.18),transparent 60%),linear-gradient(140deg,#2f6fe4 0%,#5f98f1 42%,#a9c8f7 100%);
 --gshell:linear-gradient(180deg,#f2f7ff 0%,#e2ecfd 55%,#d5e3fb 100%);--gcard:linear-gradient(180deg,#ffffff 0%,#f6f9ff 100%);
 --gside:linear-gradient(180deg,rgba(255,255,255,.92),rgba(234,242,255,.75));--gglow:radial-gradient(90% 50% at 50% 118%,rgba(86,140,240,.20),transparent 70%);
@@ -30,12 +30,11 @@
 --shadow:0 12px 30px -20px rgba(28,72,170,.45),0 1px 2px rgba(28,72,170,.06);--shell-shadow:0 40px 90px -40px rgba(8,35,110,.65)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark;
---gbody:radial-gradient(900px 520px at 12% -5%,rgba(70,110,210,.22),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(242,233,90,.05),transparent 60%),linear-gradient(160deg,#060a13,#0a1222);
---gshell:linear-gradient(180deg,#0c1323 0%,#0a101d 100%);--gside:linear-gradient(180deg,#111a2d,#0e1627);--gcard:linear-gradient(180deg,#141e34,#121a2e);
---gglow:radial-gradient(90% 50% at 50% 118%,rgba(80,130,240,.07),transparent 70%);--gsky:linear-gradient(140deg,#17223b,#1b2a4b);
---gblue:linear-gradient(140deg,#16295a,#1f3f8a 60%,#2b55b0);--gyel:linear-gradient(140deg,#29270f,#433f16 60%,#5c561c);--yink:#f4ee9c;--yink2:#cfc97c;
---gpri:linear-gradient(135deg,#2a56c2,#3a6ee0);--gbar:linear-gradient(90deg,#2a54b5,#5b8ff0);--glic:linear-gradient(115deg,#0f2650,#183f7a 60%,#36454f);--gai:linear-gradient(90deg,#121d37,#1a2d58 60%,#2a3349);
---shadow:inset 0 1px 0 rgba(255,255,255,.035),0 12px 28px -20px rgba(0,0,0,.9);--shell-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
+--gbody:#0b1424;--gshell:#0b1424;--gside:#15243e;--gcard:linear-gradient(#15243e,#15243e);
+--gglow:linear-gradient(transparent,transparent);--gsky:linear-gradient(#1a2d58,#1a2d58);
+--gblue:linear-gradient(140deg,#1a2d58,#2a4fc2 70%,#3867fc);--gyel:linear-gradient(140deg,#241a0a,#3a2b10);--yink:#f0c46a;--yink2:#c9a565;
+--gpri:linear-gradient(135deg,#3867fc,#4a78ff);--gbar:linear-gradient(90deg,#2a4fc2,#3867fc);--glic:linear-gradient(115deg,#1a2d58,#2a4fc2 60%,#3867fc);--gai:linear-gradient(90deg,#15243e,#1a2d58);
+--shadow:none;--shell-shadow:none}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--gbody);background-attachment:fixed;color:var(--ink);font:15px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
@@ -49,14 +48,24 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .brand .full{height:34px;width:auto}
 .brand .mark{width:38px;height:38px;display:none;color:var(--brand)}
 .lg-d{display:none}
-:root[data-theme=dark] .li.on{box-shadow:0 0 0 1px var(--blue)}
-:root[data-theme=dark] .kpi.b span{color:#c9d8ff}
-:root[data-theme=dark] .ph{background:linear-gradient(150deg,#22314f,#141d33)}
-:root[data-theme=dark] .lay{background:#070c17}
-:root[data-theme=dark] .dd,:root[data-theme=dark] .drawer{background:#111a2c;border-color:#273552}
-:root[data-theme=dark] .drop{border-color:#2d3c5a}
+:root[data-theme=dark] .li.on{box-shadow:inset 0 0 0 1px #3867fc;background:#1a2d58;border-color:transparent}
+:root[data-theme=dark] .kpi.b span,:root[data-theme=dark] .kpi.b .ks{color:#cdd8ff}
+:root[data-theme=dark] .ph{background:linear-gradient(150deg,#1d3052,#0b1424)}
+:root[data-theme=dark] .lay{background:#000}
+:root[data-theme=dark] .dd,:root[data-theme=dark] .drawer{background:#15243e;border-color:#22375c}
+:root[data-theme=dark] .drop{border-color:#22375c}
 :root[data-theme=dark] .plate{border-color:#c9d3e6}
-:root[data-theme=dark] .btn.dk{background:var(--act);color:var(--actink)}
+:root[data-theme=dark] .ib,:root[data-theme=dark] .acct,:root[data-theme=dark] .lang,:root[data-theme=dark] .btn:not(.pri):not(.dk):not(.red),:root[data-theme=dark] .pills,:root[data-theme=dark] .tg:not(.on){background:#1d3052;border-color:#22375c}
+:root[data-theme=dark] .seg{background:#0b1424;box-shadow:inset 0 0 0 1px #22375c}
+:root[data-theme=dark] .seg button.on,:root[data-theme=dark] .lang button.on,:root[data-theme=dark] .tab.on,:root[data-theme=dark] .step.on,:root[data-theme=dark] .tg.on,:root[data-theme=dark] .tg:has(input:checked){background:#1a2d58;color:#fff;box-shadow:inset 0 0 0 1px #3867fc}
+:root[data-theme=dark] .btn.dk{background:#1d3052;color:#e8edf7;border-color:#22375c}
+:root[data-theme=dark] .nav a.on{background:#1a2d58;box-shadow:inset 3px 0 0 #3867fc}
+:root[data-theme=dark] .nav a:hover{background:#1d3052}
+:root[data-theme=dark] .kpi,:root[data-theme=dark] .card,:root[data-theme=dark] .side{border-color:#22375c}
+:root[data-theme=dark] .kpis:not(.prov)>.kpi:nth-child(2){background:#15243e}
+:root[data-theme=dark] .gh td,:root[data-theme=dark] tr.sel td{background:#1a2d58}
+:root[data-theme=dark] .toast{background:#1d3052;color:#fff;box-shadow:inset 0 0 0 1px #3867fc}
+:root[data-theme=dark] .stk{background:#0b1424}
 :root[data-theme=dark] .lg-l{display:none}:root[data-theme=dark] .lg-d{display:block}
 .colbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}
 .app.col .brand{flex-direction:column;padding:4px 0 10px}
@@ -1060,7 +1069,7 @@ document.addEventListener('drop',e=>{const t=e.target.closest('[data-tile]');if(
  if(dragSrc.tile!=null){const a=L.c[dragSrc.tile],b2=L.c[to];if(to>=L.c.length){L.c.splice(dragSrc.tile,1);L.c.push(a)}else{L.c[dragSrc.tile]=b2;L.c[to]=a}}
  else if(!L.c.includes(dragSrc.cam)){if(to<L.c.length)L.c[to]=dragSrc.cam;else L.c.push(dragSrc.cam)}else toast(T('Esa cámara ya está en el layout'));
  dragSrc=null;render()});
-const th=store.get('theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const th=store.get('theme','dark');
 document.documentElement.dataset.theme=th;
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,q=c;while(q=q.previousElementSibling)i+=q.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
 go();
