@@ -332,6 +332,12 @@ html{scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
 ::-webkit-scrollbar-thumb:hover{background:var(--sbh);background-clip:padding-box}
 ::-webkit-scrollbar-corner{background:transparent}
 .side::-webkit-scrollbar{width:6px}
+.navtip{position:fixed;z-index:70;pointer-events:none;background:var(--act);color:var(--actink);font-size:13px;font-weight:500;line-height:1;padding:8px 11px;border-radius:9px;white-space:nowrap;opacity:0;transform:translate(-4px,-50%);transition:opacity .12s,transform .12s;box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
+.navtip.on{opacity:1;transform:translate(0,-50%)}
+.navtip::before{content:"";position:absolute;left:-4px;top:50%;width:8px;height:8px;background:inherit;transform:translateY(-50%) rotate(45deg);border-radius:2px}
+:root[data-theme=dark] .navtip{background:#1d3052;color:#fff;box-shadow:inset 0 0 0 1px #3867fc,0 8px 20px -8px rgba(0,0,0,.6)}
+:root[data-theme=dark] .navtip::before{box-shadow:inset 1px -1px 0 #3867fc}
+@media(prefers-reduced-motion:reduce){.navtip{transition:none}}
 @media(prefers-reduced-motion:reduce){.rec i{animation:none}.sw,.sw::after,.drawer,.app{transition:none}}
 @media(max-width:1100px){.gr,.gs{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:900px){
@@ -371,6 +377,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
 <aside class="drawer" id="drawer" aria-hidden="true"></aside>
 <div class="modal" id="modal"><div class="card" id="mbody"></div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="navtip" id="navtip" role="tooltip"></div>
 <div id="print" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-zone" viewBox="0 0 24 24"><path d="M4 18L7 5l10 2 3 11z"/><circle cx="4" cy="18" r="1.4"/><circle cx="7" cy="5" r="1.4"/><circle cx="17" cy="7" r="1.4"/><circle cx="20" cy="18" r="1.4"/></symbol>
@@ -869,7 +876,7 @@ const ROUTES=[
  {g:'Licencia',k:'li',items:[{id:'licencia',t:'Licencia',i:'lic'}]},
  {sep:1},{id:'reportes',t:'Reportes',i:'chart'}];
 const OPEN=store.get('groups',{});
-const navA=r=>r.lock?`<a class="lock" role="link" aria-disabled="true" tabindex="0" data-act="locked" title="${T(r.t)} · ${T('Bloqueado')}">${ic(r.i)}<span class="lbl">${T(r.t)}</span><svg class="i lk"><use href="#i-lock"/></svg></a>`:`<a href="#${r.id}" class="${r.id==route?'on':''}" title="${T(r.t)}"${r.id==route?' aria-current="page"':''}>${ic(r.i)}<span class="lbl">${T(r.t)}</span>${r.nw?`<span class="new">${T('Nuevo')}</span>`:''}</a>`;
+const navA=r=>r.lock?`<a class="lock" role="link" aria-disabled="true" tabindex="0" data-act="locked" title="${T(r.t)} · ${T('Bloqueado')}">${ic(r.i)}<span class="lbl">${T(r.t)}</span><svg class="i lk"><use href="#i-lock"/></svg></a>`:`<a href="#${r.id}" class="${r.id==route?'on':''}" data-tip="${T(r.t)}"${r.id==route?' aria-current="page"':''}>${ic(r.i)}<span class="lbl">${T(r.t)}</span>${r.nw?`<span class="new">${T('Nuevo')}</span>`:''}</a>`;
 const navHTML=()=>ROUTES.map(r=>{if(r.sep)return '<div class="sep"></div>';if(!r.g)return navA(r);const cur=r.items.some(x=>x.id==route);const open=cur||OPEN[r.k]!==false;
  return `<div class="ng${open?' open':''}"><button class="grp gbtn" data-grp="${r.k}" aria-expanded="${open}"${cur?' aria-disabled="true"':''}><span class="lbl">${T(r.g)}</span>${ic('chev')}</button><div class="gitems">${r.items.map(navA).join('')}</div></div>`}).join('');
 /* ---------- shell ---------- */
@@ -881,7 +888,7 @@ const closeModal=()=>$('#modal').classList.remove('open');
 function shell(){
  document.documentElement.lang=lang;document.title=T('Saimon Vision · Administración');
  app.classList.toggle('col',col);
- $('#colbtn').setAttribute('aria-label',T(col?'Expandir menú':'Contraer menú'));$('#colbtn').title=T(col?'Expandir menú':'Contraer menú');
+ $('#colbtn').setAttribute('aria-label',T(col?'Expandir menú':'Contraer menú'));$('#colbtn').dataset.tip=T(col?'Expandir menú':'Contraer menú');$('#colbtn').removeAttribute('title');
  $('#nav').innerHTML=navHTML();
  $('#meLic').textContent=T('Licencia Enterprise');
  const dark=document.documentElement.dataset.theme=='dark';
@@ -1069,6 +1076,16 @@ document.addEventListener('drop',e=>{const t=e.target.closest('[data-tile]');if(
  if(dragSrc.tile!=null){const a=L.c[dragSrc.tile],b2=L.c[to];if(to>=L.c.length){L.c.splice(dragSrc.tile,1);L.c.push(a)}else{L.c[dragSrc.tile]=b2;L.c[to]=a}}
  else if(!L.c.includes(dragSrc.cam)){if(to<L.c.length)L.c[to]=dragSrc.cam;else L.c.push(dragSrc.cam)}else toast(T('Esa cámara ya está en el layout'));
  dragSrc=null;render()});
+
+/* sidebar tooltips: section names next to the icons when the menu is collapsed */
+{const tip=$('#navtip');let cur=null;
+ const want=el=>el&&(el.id=='colbtn'||(app.classList.contains('col')&&matchMedia('(min-width:901px)').matches));
+ const show=el=>{if(!want(el)){hide();return}cur=el;tip.textContent=el.dataset.tip||'';const r=el.getBoundingClientRect(),z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+  tip.style.left=(r.right/z+10)+'px';tip.style.top=((r.top+r.height/2)/z)+'px';tip.classList.add('on');el.setAttribute('aria-describedby','navtip')};
+ const hide=()=>{tip.classList.remove('on');if(cur)cur.removeAttribute('aria-describedby');cur=null};
+ document.addEventListener('mouseover',e=>{const el=e.target.closest('.nav a[data-tip],#colbtn');if(el!==cur){el?show(el):hide()}});
+ document.addEventListener('focusin',e=>{const el=e.target.closest('.nav a[data-tip],#colbtn');el?show(el):hide()});
+ document.addEventListener('focusout',hide);addEventListener('scroll',hide,true);document.addEventListener('click',()=>setTimeout(hide,0));}
 const th=store.get('theme','dark');
 document.documentElement.dataset.theme=th;
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,q=c;while(q=q.previousElementSibling)i+=q.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
