@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saimon Vision · Administración</title>
+<meta name="claude:search" content="Maqueta navegable de la consola de administración de un sistema de videovigilancia con lectura de placas. Abre en un inicio para el administrador con resumen de cámaras, alertas y una gráfica de conteos de vehículos, personas y placas; incluye reportes imprimibles tamaño carta y secciones de usuarios, cámaras, zonas, analítica, layouts, servidores VMS, modelos, reciclaje y licencia, en español o inglés. Menú lateral flotante colapsable, tarjetas claras y modo oscuro.">
+
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: operator admin console, calm and precise
+   IDEA the shipped Saimon Vision product: glass cards in a blue shell, like the references
+   PICTURE each section's working thing (tables with live thumbnails, layouts, test feed) is the picture
+   COLOUR blue gradient field, white glass cards, brand navy #04375f, blue primary, yellow highlight
+   TYPE Outfit throughout
+   LAYOUT collapsible sidebar + content; off-canvas menu on phone */
+:root{color-scheme:light dark;
+--card:light-dark(#ffffff,#131c30);--soft:light-dark(#f3f6fc,#182237);--line:light-dark(#e2e8f3,#273552);
+--ink:light-dark(#0f1830,#e6ebf5);--mute:light-dark(#5d6a86,#97a3bb);--brand:light-dark(#04375f,#e9eefb);
+--blue:#2f6bea;--blue2:light-dark(#e6efff,rgba(96,150,255,.16));--act:light-dark(#0f1a3a,#e6ebf5);
+--yel:#f2e95a;--actink:light-dark(#ffffff,#0b1220);--field:light-dark(#ffffff,#0e1628);--bluet:light-dark(#2f6bea,#9cbcff);--grnt:light-dark(#1f9d63,#62d39d);--ambt:light-dark(#c98a10,#f3c35a);--redt:light-dark(#e5484d,#ff8f92);--shellb:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.07));--red:#e5484d;--red2:light-dark(#fdecec,rgba(255,110,115,.15));--grn:#1f9d63;--grn2:light-dark(#e4f6ec,rgba(60,200,130,.14));--amb:#e9a21b;--amb2:light-dark(#fdf3dc,rgba(243,195,90,.15));
+--gbody:radial-gradient(900px 520px at 12% -5%,rgba(255,255,255,.55),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(242,233,90,.18),transparent 60%),linear-gradient(140deg,#2f6fe4 0%,#5f98f1 42%,#a9c8f7 100%);
+--gshell:linear-gradient(180deg,#f2f7ff 0%,#e2ecfd 55%,#d5e3fb 100%);--gcard:linear-gradient(180deg,#ffffff 0%,#f6f9ff 100%);
+--gside:linear-gradient(180deg,rgba(255,255,255,.92),rgba(234,242,255,.75));--gglow:radial-gradient(90% 50% at 50% 118%,rgba(86,140,240,.20),transparent 70%);
+--gpri:linear-gradient(135deg,#4f8ff6,#2457d8);--gsky:linear-gradient(140deg,#e6efff,#c9dcfb);--gyel:linear-gradient(140deg,#faf59a,#eadd4c);
+--gblue:linear-gradient(140deg,#78abf8,#3b6fe2 65%,#2a5ccf);--gai:linear-gradient(90deg,#d9e6ff 0%,#b7cefb 55%,#ebeec8 100%);--gbar:linear-gradient(90deg,#8dbaf9,#2f6bea);
+--glic:linear-gradient(115deg,#1c7fe8,#58b2ea 62%,#d5ce9e);--yink:#2b2a06;--yink2:#5a5716;
+--shadow:0 12px 30px -20px rgba(28,72,170,.45),0 1px 2px rgba(28,72,170,.06);--shell-shadow:0 40px 90px -40px rgba(8,35,110,.65)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;
+--gbody:radial-gradient(900px 520px at 12% -5%,rgba(70,110,210,.22),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(242,233,90,.05),transparent 60%),linear-gradient(160deg,#060a13,#0a1222);
+--gshell:linear-gradient(180deg,#0c1323 0%,#0a101d 100%);--gside:linear-gradient(180deg,#111a2d,#0e1627);--gcard:linear-gradient(180deg,#141e34,#121a2e);
+--gglow:radial-gradient(90% 50% at 50% 118%,rgba(80,130,240,.07),transparent 70%);--gsky:linear-gradient(140deg,#17223b,#1b2a4b);
+--gblue:linear-gradient(140deg,#16295a,#1f3f8a 60%,#2b55b0);--gyel:linear-gradient(140deg,#29270f,#433f16 60%,#5c561c);--yink:#f4ee9c;--yink2:#cfc97c;
+--gpri:linear-gradient(135deg,#2a56c2,#3a6ee0);--gbar:linear-gradient(90deg,#2a54b5,#5b8ff0);--glic:linear-gradient(115deg,#0f2650,#183f7a 60%,#36454f);--gai:linear-gradient(90deg,#121d37,#1a2d58 60%,#2a3349);
+--shadow:inset 0 1px 0 rgba(255,255,255,.035),0 12px 28px -20px rgba(0,0,0,.9);--shell-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--gbody);background-attachment:fixed;color:var(--ink);font:15px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:grid;grid-template-columns:var(--sw,256px) minmax(0,1fr);gap:16px;padding:16px;margin:18px;border-radius:34px;background:var(--gshell);box-shadow:var(--shell-shadow);min-height:calc(100% - 36px);border:1px solid var(--shellb);transition:grid-template-columns .25s}
+.app.col{--sw:84px}
+.side{background:var(--gside);border:1px solid var(--line);border-radius:24px;padding:16px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:34px;height:calc(100vh - 68px);overflow:auto;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 12px}
+.brand .full{height:34px;width:auto}
+.brand .mark{width:38px;height:38px;display:none;color:var(--brand)}
+.lg-d{display:none}
+:root[data-theme=dark] .li.on{box-shadow:0 0 0 1px var(--blue)}
+:root[data-theme=dark] .kpi.b span{color:#c9d8ff}
+:root[data-theme=dark] .ph{background:linear-gradient(150deg,#22314f,#141d33)}
+:root[data-theme=dark] .lay{background:#070c17}
+:root[data-theme=dark] .dd,:root[data-theme=dark] .drawer{background:#111a2c;border-color:#273552}
+:root[data-theme=dark] .drop{border-color:#2d3c5a}
+:root[data-theme=dark] .plate{border-color:#c9d3e6}
+:root[data-theme=dark] .btn.dk{background:var(--act);color:var(--actink)}
+:root[data-theme=dark] .lg-l{display:none}:root[data-theme=dark] .lg-d{display:block}
+.colbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}
+.app.col .brand{flex-direction:column;padding:4px 0 10px}
+.app.col .brand .full{display:none!important}.app.col .brand .mark{display:block}
+.app.col .colbtn svg{transform:rotate(180deg)}
+.grp{font-size:13px;color:var(--mute);padding:12px 10px 4px}
+.sep{height:1px;background:var(--line);margin:8px 10px}
+.app.col .grp{font-size:0;padding:0;height:1px;background:var(--line);margin:10px 8px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav a:hover{background:var(--soft)}
+.nav a.on{background:var(--gcard);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.nav .new{margin-left:auto;font-size:12px;background:var(--yel);color:#2b2a06;border-radius:99px;padding:1px 8px}
+.app.col .nav a{justify-content:center;padding:11px 0}
+.app.col .nav .lbl,.app.col .nav .new,.app.col .me .who{display:none}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--soft)}
+.app.col .me{justify-content:center;padding:8px 0}
+.me small{display:block;color:var(--mute);font-size:13px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:13px;color:#fff;background:linear-gradient(135deg,#4f8cff,#2f5bd6);flex:none}
+.main{display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ib.menu{display:none}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center;position:relative}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--gcard);display:grid;place-items:center;cursor:pointer;position:relative;box-shadow:var(--shadow);flex:none}
+.ib .dot{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--card)}
+.lang{display:inline-flex;background:var(--gcard);border:1px solid var(--line);border-radius:99px;padding:3px;box-shadow:var(--shadow)}
+.lang button{border:0;background:none;border-radius:99px;padding:7px 12px;cursor:pointer;font-size:14px;font-weight:500}
+.lang button.on{background:var(--act);color:var(--actink)}
+.acct{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--gcard);border-radius:99px;padding:4px 14px 4px 4px;cursor:pointer;box-shadow:var(--shadow)}
+.acct small{display:block;color:var(--mute);font-size:12px;line-height:1.2}
+.dd{position:absolute;right:0;top:54px;width:300px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px -20px rgba(15,24,48,.35);padding:12px;z-index:30;display:none}
+.dd.open{display:block}
+.dd .hd{display:flex;gap:12px;align-items:center;padding:4px 4px 12px;border-bottom:1px solid var(--line)}
+.dd .hd small{display:block;color:var(--mute);font-size:13px}
+.up{margin:12px 0;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;color:#fff;background:var(--glic);font-weight:500}
+.up span{margin-left:auto;background:#fff;color:#111;border-radius:99px;padding:2px 12px;font-size:13px}
+.blk{background:var(--soft);border-radius:14px;padding:4px;margin-bottom:8px}
+.blk>button{display:flex;width:100%;align-items:center;gap:12px;padding:10px;border:0;background:none;border-radius:10px;cursor:pointer;text-align:left}
+.blk>button:hover{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.out{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:14px;padding:12px;background:var(--red2);color:var(--red);cursor:pointer}
+.head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.head h1{font-size:clamp(28px,3.4vw,38px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:600}
+.head p{margin:6px 0 0;color:var(--mute);max-width:64ch}
+.head .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--gcard);cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--gpri);border-color:transparent;color:#fff;box-shadow:0 10px 20px -12px #2457d8}
+.btn.dk{background:linear-gradient(135deg,#1d2c5c,#0f1a3a);border-color:transparent;color:#fff}
+.btn.sm{height:34px;padding:0 12px;font-size:14px}
+.btn.red{color:var(--red)}
+.btn:focus-visible,.ib:focus-visible,.sw:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.card{background:var(--gglow),var(--gcard);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.card h2{font-size:18px;margin:0 0 2px;font-weight:600}
+.card .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gs{grid-template-columns:300px minmax(0,1fr)}
+.gr{grid-template-columns:minmax(0,1fr) 340px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--gcard);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.kpi span{color:var(--mute);font-size:14px}
+.kpis:not(.prov)>.kpi:nth-child(2){background:var(--gsky)}
+.kpi.y{background:var(--gyel);color:var(--yink);border-color:transparent}.kpi.y span{color:var(--yink2)}
+.kpi.b{background:var(--gblue);color:#fff;border-color:transparent}.kpi.b span{color:#dfe8ff}
+.kpi.b .sw[aria-checked=true]{background:rgba(255,255,255,.38);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.bar2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.bar2 .inp{flex:1 1 220px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr.click{cursor:pointer}tbody tr.click:hover td{background:var(--soft)}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:2px 10px;font-size:13px;white-space:nowrap;background:var(--soft)}
+.tag.r{background:var(--red2);color:var(--redt)}.tag.g{background:var(--grn2);color:var(--grnt)}.tag.a{background:var(--amb2);color:var(--ambt)}.tag.bl{background:var(--blue2);color:var(--bluet)}
+.d{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.plate{font-weight:600;letter-spacing:.06em;border:1.5px solid var(--ink);border-radius:6px;padding:1px 8px;white-space:nowrap;background:var(--card)}
+.sw{width:44px;height:26px;border-radius:99px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw[aria-checked=true]{background:var(--gpri)}.sw[aria-checked=true]::after{transform:translateX(18px)}
+.row{display:flex;align-items:center;gap:12px}
+.list{display:flex;flex-direction:column;gap:6px}
+.li{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid transparent;cursor:pointer;background:var(--soft);text-align:left;width:100%}
+.li.on{background:var(--gsky);border-color:var(--blue);box-shadow:0 0 0 3px var(--blue2)}
+.li small{display:block;color:var(--mute);font-size:13px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
+.fld input,.fld select,.fld textarea,.inp{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--field);font-size:16px;color:var(--ink)}
+.fld textarea{padding:10px 12px;min-height:80px;resize:vertical}
+.inp.sm{min-height:36px;font-size:14px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.set{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border-bottom:0}
+.set .t{flex:1}.set .t small{display:block;color:var(--mute);font-size:13px}
+.sec{font-size:15px;font-weight:600;margin:18px 0 8px}
+.sec:first-child{margin-top:0}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--gbar)}
+.meter{display:grid;grid-template-columns:70px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
+.seg{display:inline-flex;background:var(--gsky);border-radius:99px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--act);color:var(--actink)}
+.ph{position:relative;overflow:hidden;background:linear-gradient(150deg,#33456f,#1a2648);border-radius:10px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph img.ko{display:none}
+.th{width:96px;aspect-ratio:16/9;flex:none}
+.lay{display:grid;gap:4px;aspect-ratio:16/9;background:#0d1530;border-radius:14px;padding:4px}
+.lay>.ph{border-radius:8px}
+.lay>.ph span{position:absolute;left:6px;bottom:4px;right:6px;color:#fff;font-size:12px;text-shadow:0 1px 3px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lay>.ph.e{background:repeating-linear-gradient(135deg,#1a2648 0 8px,#1e2b52 8px 16px)}
+.lay.mini{border-radius:8px;gap:2px;padding:2px}.lay.mini>.ph{border-radius:3px}.lay.mini>.ph span{display:none}
+.feed{position:relative;aspect-ratio:16/9;border-radius:16px}
+.ov{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;color:#fff;font-size:13px;text-shadow:0 1px 3px #000;font-variant-numeric:tabular-nums;z-index:1}
+.rec{display:inline-flex;align-items:center;gap:6px}.rec i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.lpr-chip{position:absolute;left:12px;bottom:12px;z-index:1;display:flex;gap:10px;align-items:center;background:rgba(10,18,40,.78);backdrop-filter:blur(6px);color:#fff;border-radius:14px;padding:8px 12px 8px 8px;font-size:13px}
+.lpr-chip .ph{width:92px;aspect-ratio:2/1;border-radius:6px;background:#eee}
+.lpr-chip b{font-size:17px;letter-spacing:.06em;display:block}
+.check{display:grid;place-items:center}
+.check input,.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.chk{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:15px}
+.tl{display:flex;flex-direction:column;gap:8px}
+.tl div{display:flex;gap:10px;padding:10px 12px;border-radius:14px;background:var(--gcard);box-shadow:0 0 0 1px var(--line);font-size:14px}
+.tl small{display:block;color:var(--mute);font-size:12px}
+.lic{border-radius:22px;padding:22px;color:#fff;background:var(--glic);display:grid;gap:14px}
+.lic code{font-size:16px;letter-spacing:.06em;overflow-wrap:anywhere}
+.ai{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border-radius:20px;background:var(--gai);box-shadow:var(--shadow)}
+.ai b{font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.ai p{margin:0;flex:1 1 260px}
+.ai .sepv{width:1px;align-self:stretch;background:rgba(47,107,234,.3)}
+.hero{position:relative;border-radius:22px;overflow:hidden;min-height:170px;display:flex;align-items:flex-end;padding:20px;color:#fff}
+.hero>.ph{position:absolute;inset:0;border-radius:0}
+.hero>.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,18,48,.86),rgba(6,18,48,.35) 70%,transparent)}
+.hero .in{position:relative;display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;width:100%}
+.hero .in b{display:block;font-size:28px;font-weight:600;line-height:1.1}
+.hero .in small{opacity:.85}
+.scrim{position:fixed;inset:0;background:rgba(8,14,30,.42);z-index:44;display:none}
+.scrim.open{display:block}
+.drawer{position:fixed;top:12px;right:12px;bottom:12px;width:min(580px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 80px -20px rgba(8,20,60,.5);z-index:45;display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));transition:transform .25s;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.dh{padding:18px 20px 10px;display:flex;gap:12px;align-items:flex-start}
+.dh h2{margin:0;font-size:20px;font-weight:600}
+.dh p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.tabs{display:flex;gap:4px;padding:0 20px 10px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tab{border:0;background:none;padding:8px 14px;border-radius:99px;cursor:pointer;white-space:nowrap;font-size:14px}
+.tab.on{background:var(--act);color:var(--actink)}
+.db{flex:1;overflow:auto;padding:18px 20px}
+.df{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(8,14,30,.45);display:none;place-items:center;z-index:50;padding:16px}
+.modal.open{display:grid}
+.modal .card{width:min(520px,100%)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--act);color:var(--actink);padding:10px 18px;border-radius:99px;z-index:60;display:none;font-size:14px}
+.note{color:var(--mute);font-size:13px;text-align:center;padding:4px 8px}
+.note details{display:inline-block;text-align:left}
+.note summary{cursor:pointer}
+.note ul{margin:8px 0;padding-left:18px}
+.note a{color:var(--blue)}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.mob-scrim{display:none}
+.seg.mini{flex-wrap:nowrap}.seg.mini button{padding:4px 10px;font-size:13px;white-space:nowrap}
+table.dense td{padding:8px 6px;font-size:13.5px}table.dense th{padding:8px 6px}
+table.dense .th{width:60px}table.dense select{font-size:13px;padding:0 6px;min-height:34px}table.dense .ib.sm{width:30px;height:30px}table.dense .sw{transform:scale(.85)}
+.ib.sm{width:34px;height:34px;box-shadow:none}
+.acts{gap:4px;flex-wrap:nowrap}
+.th.sm{width:56px}
+.gh td{background:var(--soft);font-weight:600;font-size:13px;padding:8px 10px}.gh td span{color:var(--mute);font-weight:400;margin-left:6px}
+.guide{padding:14px 18px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.guide .steps:first-child{margin-top:0}
+.step{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:99px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:14px}
+.step i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-size:12px;font-weight:600;color:var(--ink)}
+.step.on{background:var(--act);color:var(--actink)}
+.arr{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.tg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--card);cursor:pointer;font-size:14px;color:var(--ink)}
+.tg.on,.tg:has(input:checked){background:var(--act);color:var(--actink);border-color:transparent}
+.tg input{width:16px;height:16px;accent-color:var(--blue)}
+.tg:disabled{opacity:.75;cursor:default}
+.zbox{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden}
+.zbox>.ph{position:absolute;inset:0;border-radius:0}
+.zbox svg{position:absolute;inset:0;width:100%;height:100%}
+.zbox.drawing svg{cursor:crosshair}
+.zhint{position:absolute;left:10px;bottom:10px;right:10px;width:max-content;max-width:calc(100% - 20px);background:rgba(10,18,40,.82);color:#fff;font-size:13px;padding:6px 10px;border-radius:10px;pointer-events:none}
+.zli{cursor:default;flex-wrap:wrap;align-items:center}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pstep{padding:6px 14px;border-radius:99px;background:var(--gcard);border:1px solid var(--line);font-size:14px;box-shadow:var(--shadow)}
+tr.sel td{background:var(--blue2)}
+.lcard{padding:12px;border-radius:16px;background:var(--soft)}
+.lay .ph[draggable=true]{cursor:grab}
+.lay .ph.over{outline:2px dashed var(--yel);outline-offset:-2px}
+.tx{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:1}
+.tx svg{width:14px;height:14px}
+.map{position:relative;aspect-ratio:16/7;border-radius:14px;overflow:hidden;margin:10px 0 14px}
+.map>.ph{position:absolute;inset:0;border-radius:0;filter:saturate(.55) brightness(1.05)}
+.pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%)}.pin svg{width:36px;height:36px;fill:#e5484d;stroke:#fff;stroke-width:1.4}
+.mapseg{position:absolute;right:10px;top:10px}
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px;border:2px dashed var(--line);border-radius:16px;cursor:pointer;text-align:center;color:var(--mute)}.drop b{color:var(--ink);font-weight:500}
+.playbtn{position:absolute;inset:0;display:grid;place-items:center}.playbtn svg{width:56px;height:56px;color:#fff;filter:drop-shadow(0 2px 6px #000)}
+.gbtn{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;cursor:pointer;text-align:left;border-radius:10px;font:inherit;font-size:13px;color:var(--mute)}
+.gbtn:hover{background:var(--soft)}
+.gbtn svg{width:16px;height:16px;transition:transform .2s;transform:rotate(-90deg)}
+.ng.open .gbtn svg{transform:none}
+.gitems{display:none;flex-direction:column;gap:2px}.ng.open .gitems{display:flex}
+.app.col .gitems{display:flex}.app.col .gbtn{font-size:0;height:1px;padding:0;background:var(--line);margin:10px 8px;width:auto;pointer-events:none}.app.col .gbtn svg{display:none}
+.srvbox{background:var(--soft);border-radius:14px;padding:12px}
+details.tech{font-size:12px;color:var(--mute)}details.tech summary{cursor:pointer;width:max-content}
+.techw summary{cursor:pointer;opacity:.9}.techw code{display:block;margin-top:6px;font-size:13px;overflow-wrap:anywhere}
+details.ex{font-size:13px;color:var(--mute);margin-top:4px}details.ex summary{cursor:pointer}details.ex code{display:block;margin-top:4px;padding:8px 10px;background:var(--soft);border-radius:10px;overflow-wrap:anywhere}
+details.more>summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px}details.more>summary::-webkit-details-marker{display:none}details.more>summary small{color:var(--mute)}details.more[open]>summary{margin-bottom:16px}details.more>.head{display:none}
+.paperw{position:relative;overflow:hidden;max-width:680px;margin:0 auto;border-radius:6px;box-shadow:0 0 0 1px var(--line),0 18px 40px -24px rgba(0,0,0,.45);background:#fff}
+.paperw>.paper{position:absolute;left:0;top:0;transform-origin:0 0}
+.paper .pg{position:relative;width:816px;height:1056px;overflow:hidden;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#000;font-size:12px;line-height:1.35;text-align:left}
+.paper .wm{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;padding-top:6px}
+.paper .wm-row{white-space:pre;font-size:30px;line-height:52px;font-weight:700;color:#f3f3f3}
+.paper .ct{position:relative;z-index:1;padding:20px 40px 0}
+.paper .rlogo{display:block;height:30px;width:auto}
+.paper .rtitle{margin:6px -24px 0;text-align:center;font-size:32px;line-height:38px;font-weight:700;letter-spacing:-.5px}
+.paper .rsub{margin:2px 0 0;text-align:center;font-size:14px}
+.paper .rinf{margin:8px 0 0;text-align:center;font-size:18px;font-weight:700}
+.paper .rbar{margin:14px 0 8px;background:#666;color:#fff;font-weight:700;font-size:13px;line-height:22px;text-align:center;border:1px solid #333}
+.paper .kv2{display:grid;grid-template-columns:400px 336px}
+.paper .kv{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:8px;row-gap:1px;align-content:start}
+.paper .k{font-weight:700;text-align:right}
+.paper .pend{color:#999;font-style:italic}
+.paper .rnote{margin:6px 0 0;font-style:italic}
+.paper .t{width:100%;border-collapse:collapse;font-size:12px}
+.paper .t th,.paper .t td{border:1px solid #000;padding:3px 6px;text-align:left;vertical-align:middle;background:none;color:#000}
+.paper .t th{background:#d9d9d9;font-weight:700}
+.paper .t .n{text-align:right}
+.paper .b{margin:0;padding:0 0 0 14px}
+.paper .ev{box-sizing:border-box;background:#ebebeb;border:1px solid #999;display:flex;align-items:center;justify-content:center;color:#595959;position:relative;overflow:hidden}
+.paper .ev .evp{position:absolute;inset:0;border-radius:0;background:#d9d9d9}
+.paper .cap{font-size:11px;margin-top:3px}
+.paper .strip{position:absolute;left:40px;right:40px;bottom:52px;height:32px;z-index:1;background:#666;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px}
+.paper .rft{position:absolute;left:40px;right:40px;bottom:20px;z-index:1;display:grid;grid-template-columns:1fr auto 1fr;font-size:11px;line-height:16px}
+#print{display:none}
+.dk5{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.ks{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}.kpi.b .ks{color:#dfe8ff}.kpi.y .ks{color:var(--yink2)}
+.fig{position:relative;height:320px}.chartc{display:flex;flex-direction:column}.chartc .fig{flex:1;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig .ax{font-size:12px;fill:var(--mute)}
+.tip{position:absolute;top:8px;display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;box-shadow:var(--shadow);pointer-events:none;min-width:170px}
+.tip div{display:flex;align-items:center;gap:6px}.tip i{width:10px;height:10px;border-radius:3px;display:inline-block}.tip span{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
+.tg.lg{opacity:.55}.tg.lg.on2{opacity:1}.tg.lg b{font-weight:600;font-variant-numeric:tabular-nums}
+.sw2{width:12px;height:12px;border-radius:4px;display:inline-block}
+.stk{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px}.stk i{display:block;height:100%}
+a.pend{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}a.pend:last-child{border-bottom:0}a.pend b{font-weight:600}a.pend svg:last-child{transform:rotate(-90deg);color:var(--mute)}a.pend:hover{background:var(--soft)}
+.lnk{color:var(--bluet);text-decoration:none;font-size:14px}
+.nav a.lock{opacity:.5;cursor:not-allowed}.nav a.lock:hover{background:none}.nav a.lock .lk{margin-left:auto;width:15px;height:15px}
+.app.col .nav a.lock .lk{display:none}
+
+html{zoom:.8}
+:root{--vh:calc(100vh / .8)}
+body{background:var(--gshell)!important}
+.app{margin:0;border-radius:0;border:0;box-shadow:none;min-height:var(--vh);background:none}
+.side{top:16px;height:calc(var(--vh) - 32px)}
+/* subtle scrollbars */
+html{scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+*{scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+:root{--sb:light-dark(rgba(15,26,58,.18),rgba(230,235,245,.16));--sbh:light-dark(rgba(15,26,58,.34),rgba(230,235,245,.3))}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--sb);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:var(--sbh);background-clip:padding-box}
+::-webkit-scrollbar-corner{background:transparent}
+.side::-webkit-scrollbar{width:6px}
+@media(prefers-reduced-motion:reduce){.rec i{animation:none}.sw,.sw::after,.drawer,.app{transition:none}}
+@media(max-width:1100px){.gr,.gs{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:900px){
+.app,.app.col{grid-template-columns:minmax(0,1fr);margin:0;border-radius:0;border:0;padding:12px;min-height:100%}
+.side{position:fixed;left:0;top:0;bottom:0;height:auto;width:280px;z-index:40;border-radius:0 24px 24px 0;transform:translateX(-105%);transition:transform .25s;background:var(--card)}
+.app.mob .side{transform:none}
+.app.mob .mob-scrim{display:block;position:fixed;inset:0;background:rgba(8,14,30,.42);z-index:39}
+.colbtn{display:none}
+.app.col .brand{flex-direction:row}.app.col .brand .full{display:block!important}.app.col .brand .mark{display:none}
+.app.col .nav a{justify-content:flex-start;padding:9px 10px}.app.col .nav .lbl,.app.col .nav .new{display:inline}.app.col .grp{font-size:13px;height:auto;background:none;padding:12px 10px 4px}.app.col .me .who{display:block}
+.ib.menu{display:grid}
+.app.col .gitems{display:none}.app.col .ng.open .gitems{display:flex}.app.col .gbtn{font-size:13px;height:auto;padding:12px 10px 4px;background:none;margin:0;width:100%;pointer-events:auto}.app.col .gbtn svg{display:block}}
+@media(max-width:600px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.acct .who{display:none}.acct{padding:4px}.dd{width:min(300px,calc(100vw - 24px))}table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 4px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.head .acts{margin-left:0}.lang button{padding:7px 9px}}
+@media print{html{zoom:1!important}body{background:#fff!important}.app,.scrim,.drawer,.modal,.toast{display:none!important}#print{display:block!important}#print .paper{page-break-after:always;break-after:page}@page{size:letter;margin:0}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <aside class="side" id="side">
+  <div class="brand">
+   <img class="full lg-l" src="assets/saimon-vision-logo.png" alt="Saimon Vision">
+   <img class="full lg-d" src="assets/saimon-vision-logo-white.png" alt="Saimon Vision">
+   <svg class="mark" viewBox="-40 80 1580 1280" role="img" aria-label="Saimon Vision"><path fill="currentColor" d="M0 1293L490 140H618L1102 1295H969L849 1016L373 1018L440 888L797 887L553 298L128 1293Z"/><ellipse fill="currentColor" cx="1390" cy="252" rx="110" ry="117"/><path fill="currentColor" d="M1330 526Q1390 530 1451 525V1292Q1390 1296 1330 1295Z"/></svg>
+   <button class="colbtn" id="colbtn"><svg class="i"><use href="#i-left"/></svg></button>
+  </div>
+  <nav class="nav" id="nav"></nav>
+  <div class="me"><div class="av">AD</div><div class="who"><div>Admin Demo</div><small id="meLic"></small></div></div>
+ </aside>
+ <div class="mob-scrim" id="mobScrim"></div>
+ <main class="main">
+  <div class="top" id="top"></div>
+  <section id="view" class="main"></section>
+  <div class="note" id="foot"></div>
+ </main>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<div class="modal" id="modal"><div class="card" id="mbody"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="print" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-zone" viewBox="0 0 24 24"><path d="M4 18L7 5l10 2 3 11z"/><circle cx="4" cy="18" r="1.4"/><circle cx="7" cy="5" r="1.4"/><circle cx="17" cy="7" r="1.4"/><circle cx="20" cy="18" r="1.4"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-mon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+<symbol id="i-lpr" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h2M11 12h2M15 12h2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.4.2 4 1.8 4.5 4.5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="10" rx="2"/><path d="M16 10l5-3v10l-5-3"/><path d="M8 16v3M5 19h6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></symbol>
+<symbol id="i-srv" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-rec" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+<symbol id="i-lic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.4"/><path d="M14 10h4M14 14h3"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 10l-2 2 2 2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18h16l1-10-5 4-4-6-4 6-5-4z"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="10" rx="2"/><rect x="10" y="10" width="10" height="10" rx="2"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+<symbol id="i-ref" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z"/></symbol>
+</svg>
+<script src="assets/i18n-en.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('sv.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sv.'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- i18n ---------- */
+let lang=store.get('lang','es');
+const EN=Object.assign({},window.SV_EN||{});
+const USED=new Set(),MISS=new Set();
+window.__i18n={USED,MISS};
+const T=(s,v)=>{USED.add(s);let o=s;if(lang=='en'){if(EN[s]!=null)o=EN[s];else MISS.add(s)}if(v)for(const k in v)o=o.split('{'+k+'}').join(v[k]);return o};
+
+/* ---------- real photos (Wikimedia Commons, loaded by the browser) ---------- */
+const W='https://thumb.wikimedia.org/wikipedia/commons/thumb/';
+const IMG={
+ insurgentes:[W+'c/c3/Avenida_de_los_Insurgentes_Sur%2C_CDMX_10-22.jpg/960px-Avenida_de_los_Insurgentes_Sur%2C_CDMX_10-22.jpg','Avenida de los Insurgentes Sur, CDMX 10-22.jpg','CC BY-SA 4.0'],
+ peatones:[W+'d/d7/Pasos_de_peatones_%28Insurgentes_Sur%2C_CDMX%29.jpg/960px-Pasos_de_peatones_%28Insurgentes_Sur%2C_CDMX%29.jpg','Pasos de peatones (Insurgentes Sur, CDMX).jpg','CC BY-SA 4.0'],
+ reforma:[W+'1/15/Paseo_de_la_Reforma_-_2_-_Mexican_people.jpg/960px-Paseo_de_la_Reforma_-_2_-_Mexican_people.jpg','Paseo de la Reforma - 2 - Mexican people.jpg','CC BY-SA 4.0'],
+ centro:[W+'1/10/El_Palacio_de_Hierro_e_Iglesia_de_San_Bernardo_-_Ciudad_de_M%C3%A9xico.jpg/960px-El_Palacio_de_Hierro_e_Iglesia_de_San_Bernardo_-_Ciudad_de_M%C3%A9xico.jpg','El Palacio de Hierro e Iglesia de San Bernardo - Ciudad de México.jpg','CC BY-SA 4.0'],
+ caseta1:[W+'b/b9/Caseta_Mexico_-_Cuernavaca_Km_-_panoramio.jpg/960px-Caseta_Mexico_-_Cuernavaca_Km_-_panoramio.jpg','Caseta Mexico - Cuernavaca Km - panoramio.jpg','CC BY-SA 3.0'],
+ caseta2:[W+'5/5f/Caseta_San_Marcos_%28Mexico-Puebla%29.jpg/960px-Caseta_San_Marcos_%28Mexico-Puebla%29.jpg','Caseta San Marcos (Mexico-Puebla).jpg','CC BY-SA 2.5'],
+ caseta3:[W+'0/01/Caseta_Chalco_%28Mexico-Chalco%29.jpg/960px-Caseta_Chalco_%28Mexico-Chalco%29.jpg','Caseta Chalco (Mexico-Chalco).jpg','CC BY-SA 2.5'],
+ cruce:[W+'2/20/Flock_Camera_-_Intersection_S_4th_St_and_Paseo_de_San_Antonio_%282%29.jpg/960px-Flock_Camera_-_Intersection_S_4th_St_and_Paseo_de_San_Antonio_%282%29.jpg','Flock Camera - Intersection S 4th St and Paseo de San Antonio (2).jpg','CC BY 4.0'],
+ estac:[W+'3/3d/Estacionamiento_del_Centro_Comercial_Agropecuario.jpg/960px-Estacionamiento_del_Centro_Comercial_Agropecuario.jpg','Estacionamiento del Centro Comercial Agropecuario.jpg','CC BY-SA 4.0'],
+ balderas:[W+'f/f4/Balderas_en_obras_CiudaddeMexico.JPG/960px-Balderas_en_obras_CiudaddeMexico.JPG','Balderas en obras CiudaddeMexico.JPG','CC BY-SA 4.0'],
+ racks:[W+'f/f0/NOIRLab_HQ_Server_Racks_%286V6A0395-CC%29.jpg/960px-NOIRLab_HQ_Server_Racks_%286V6A0395-CC%29.jpg','NOIRLab HQ Server Racks (6V6A0395-CC).jpg','CC BY 4.0'],
+ placa:['https://upload.wikimedia.org/wikipedia/commons/9/91/Mexican_license_plate_Baja_California_euro.jpg','Mexican license plate Baja California euro.jpg','CC BY-SA 3.0']};
+const ph=(k,cls='',extra='')=>`<div class="ph ${cls}">${IMG[k]?`<img src="${IMG[k][0]}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.classList.add('ko')">`:''}${extra}</div>`;
+
+const PL=(n,a,b)=>T(n==1?'{n} '+a:'{n} '+b,{n});
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+const sw=(on,act,id,lbl)=>`<button class="sw" role="switch" aria-checked="${!!on}" data-act="${act||'tog'}" data-id="${esc(id??'')}" aria-label="${esc(lbl||T('Activar'))}"></button>`;
+const today=()=>new Date().toLocaleDateString(lang=='en'?'en-US':'es-MX',{day:'2-digit',month:'2-digit',year:'numeric'});
+const opt=(arr,v)=>arr.map(o=>{const val=Array.isArray(o)?o[0]:o,lab=Array.isArray(o)?o[1]:T(o);return `<option value="${esc(val)}"${val==v?' selected':''}>${esc(lab)}</option>`}).join('');
+const F=(l,ctl,w)=>`<label class="fld"${w?` style="grid-column:span ${w}"`:''}>${T(l)}${ctl}</label>`;
+const I=(v,a='')=>`<input value="${esc(v??'')}" ${a}>`;
+const S_=(arr,v,a='')=>`<select ${a}>${opt(arr,v)}</select>`;
+const R=(l,h,on,id)=>`<div class="set"><div class="t">${T(l)}${h?`<small>${T(h)}</small>`:''}</div>${sw(on,'tog',id||l,T(l))}</div>`;
+const sec=l=>`<div class="sec">${T(l)}</div>`;
+const sevTag=s=>`<span class="tag ${s=='Crítica'?'r':s=='Alta'?'a':s=='Media'?'bl':''}">${T(s)}</span>`;
+const stTag=s=>s=='on'?`<span class="tag g"><i class="d"></i>${T('En línea')}</span>`:s=='warn'?`<span class="tag a"><i class="d"></i>${T('Degradado')}</span>`:`<span class="tag r"><i class="d"></i>${T('Fuera de línea')}</span>`;
+const head=(t,p,acts='',v)=>`<div class="head"><div><h1>${T(t)}</h1><p>${T(p,v)}</p></div><div class="acts">${acts}</div></div>`;
+const B=(label,act,icon,cls='',id='')=>`<button class="btn ${cls}" data-act="${act}"${id!==''?` data-id="${esc(id)}"`:''}>${icon?ic(icon):''}${T(label)}</button>`;
+const kpis=(arr,cls='')=>`<div class="kpis ${cls}">${arr.map(k=>`<div class="kpi ${k[2]||''}"><b>${k[0]}</b><span>${T(k[1])}</span></div>`).join('')}</div>`;
+const toolbar=(q,fil,opts,act)=>`<div class="bar2"><input class="inp" data-q="${act}" placeholder="${T('Buscar')}" value="${esc(q)}" aria-label="${T('Buscar')}"><div class="seg">${opts.map(o=>`<button class="${o==fil?'on':''}" data-act="${act}" data-id="${o}">${T(o)}</button>`).join('')}</div></div>`;
+
+/* ---------- data ---------- */
+const S={
+ lists:[
+  {id:'negra',name:'Lista negra',color:'#e5484d',act:'Alerta crítica',on:true,desc:'Vehículos con reporte activo. Genera alerta crítica y notifica al C5 al detectarse.',plates:[
+   {p:'JKL-482-A',r:'Robo con violencia',v:'Nissan Versa gris',a:'02/12/2026',e:'Sin vencimiento'},{p:'UVW-19-37',r:'Orden de aprehensión',v:'Chevrolet Aveo blanco',a:'28/11/2026',e:'28/02/2027'},
+   {p:'RTS-905-C',r:'Involucrado en incidente',v:'VW Jetta negro',a:'21/11/2026',e:'21/12/2026'},{p:'PXA-221-B',r:'Robo sin violencia',v:'Honda CR-V rojo',a:'15/11/2026',e:'Sin vencimiento'},{p:'MNB-77-12',r:'Placa sobrepuesta',v:'Ford Lobo azul',a:'09/11/2026',e:'09/05/2027'}]},
+  {id:'robados',name:'Vehículos robados (REPUVE)',color:'#e9a21b',act:'Alerta alta',on:true,desc:'Sincronizada cada 15 min con la fuente externa de vehículos con reporte de robo.',plates:[
+   {p:'GHT-310-D',r:'Reporte REPUVE',v:'Toyota Hilux blanca',a:'10/12/2026',e:'Sin vencimiento'},{p:'SDF-62-90',r:'Reporte REPUVE',v:'Kia Rio plata',a:'10/12/2026',e:'Sin vencimiento'},{p:'WQE-114-F',r:'Reporte REPUVE',v:'Mazda 3 gris',a:'09/12/2026',e:'Sin vencimiento'}]},
+  {id:'blanca',name:'Lista blanca · Residencial',color:'#1f9d63',act:'Abrir pluma',on:true,desc:'Acceso automático en casetas del fraccionamiento. No genera alertas.',plates:[
+   {p:'ABC-123-D',r:'Residente casa 14',v:'Mazda CX-5 azul',a:'01/10/2026',e:'01/10/2027'},{p:'XYZ-908-E',r:'Residente casa 22',v:'Toyota Corolla blanco',a:'12/09/2026',e:'12/09/2027'}]},
+  {id:'flotilla',name:'Flotilla municipal',color:'#2f6bea',act:'Solo registro',on:false,desc:'Unidades oficiales. Se registran para reportes de recorrido.',plates:[{p:'MUN-004-P',r:'Patrulla 004',v:'Dodge Charger',a:'05/08/2026',e:'Sin vencimiento'}]}],
+ selList:'negra',q:'',
+ accTypes:['ADMIN','Usuario','Supervisor'],
+ SECS:['Video wall','Eventos','Eventos LPR','Alarmas','Mapa','Búsqueda','Historial de cámara','Copilot','Cámaras','Analítica por cámara','Zonas y líneas','Salud','Analítica','Usuarios','Modelos','Recycling','Listas LPR','Editar listas LPR'],
+ profiles:[
+  {n:'Superadmin',global:true,mu:true,secs:null,all:true,groups:[],cams:[]},
+  {n:'Administrador',mu:true,secs:['Video wall','Eventos','Eventos LPR','Alarmas','Mapa','Búsqueda','Historial de cámara','Copilot','Cámaras','Analítica por cámara','Zonas y líneas','Salud','Analítica','Usuarios','Modelos','Recycling','Listas LPR','Editar listas LPR'],all:true,groups:[],cams:[]},
+  {n:'Supervisor',mu:false,secs:['Video wall','Eventos','Eventos LPR','Alarmas','Mapa','Búsqueda','Historial de cámara','Salud','Listas LPR'],all:false,groups:['Accesos viales','Casetas'],cams:['CAM-003']},
+  {n:'Operador',mu:false,secs:['Video wall','Eventos','Eventos LPR','Alarmas','Búsqueda'],all:false,groups:['Accesos viales'],cams:[]}],
+ selProf:1,utab:'users',addUser:false,teamCli:0,pq:'',
+ users:[
+  {u:'admin',n:'Admin',ln:'Demo',e:'admin@saimon.demo',type:'ADMIN',cli:'Municipio Norte',prof:['Superadmin'],on:true},
+  {u:'lmendez',n:'Laura',ln:'Méndez',e:'lmendez@saimon.demo',type:'Supervisor',cli:'Municipio Norte',prof:['Supervisor'],on:true},
+  {u:'cruiz',n:'Carlos',ln:'Ruiz',e:'cruiz@saimon.demo',type:'Usuario',cli:'Municipio Norte',prof:['Operador'],on:true},
+  {u:'atorres',n:'Ana',ln:'Torres',e:'atorres@saimon.demo',type:'Supervisor',cli:'Plaza Galerías',prof:['Supervisor','Operador'],on:true},
+  {u:'jsalinas',n:'Jorge',ln:'Salinas',e:'jsalinas@saimon.demo',type:'ADMIN',cli:'Municipio Norte',prof:['Administrador'],on:true},
+  {u:'mperez',n:'Mariana',ln:'Pérez',e:'mperez@saimon.demo',type:'Usuario',cli:'Hospital Central',prof:['Operador'],on:false},
+  {u:'rgomez',n:'Ricardo',ln:'Gómez',e:'rgomez@saimon.demo',type:'Usuario',cli:'Parque Industrial',prof:['Operador'],on:true},
+  {u:'lvega',n:'Luis',ln:'Vega',e:'lvega@saimon.demo',type:'Usuario',cli:'Parque Industrial',prof:['Operador'],on:true}],
+ team:{rgomez:['CAM-015','CAM-042'],lvega:['CAM-043']},
+ uq:'',
+ cams:[
+  {n:'Av. Reforma · Acceso Norte',id:'CAM-001',vms:'VMS Norte',type:'lpr',on:true,st:'on',g:'Accesos viales',img:'reforma',site:'Corredor Reforma',zone:'Norte',addr:'Paseo de la Reforma 222, Juárez, CDMX',lat:'19.4284',lon:'-99.1617',place:'exterior',mount:'fija',brand:'Hikvision',m:'iDS-TCM403',inst:'2025-03-14',tags:'exterior, acceso',notes:'',ips:'Automático',act:1840,prof:'Calle / vía pública'},
+  {n:'Av. Insurgentes · Cruce Sur',id:'CAM-002',vms:'VMS Norte',type:'lpr',on:true,st:'on',g:'Accesos viales',img:'insurgentes',site:'Corredor Insurgentes',zone:'Sur',addr:'Av. Insurgentes Sur 1602, Crédito Constructor, CDMX',lat:'19.3655',lon:'-99.1806',place:'exterior',mount:'fija',brand:'Hikvision',m:'iDS-TCM403',inst:'2025-03-14',tags:'exterior, cruce',notes:'',ips:'4',act:2210,prof:'Calle / vía pública'},
+  {n:'Centro histórico PTZ',id:'CAM-003',vms:'VMS Centro',type:'video',on:true,st:'on',g:'Centro histórico',img:'centro',site:'Centro histórico',zone:'Zócalo',addr:'Av. 20 de Noviembre 3, Centro, CDMX',lat:'19.4314',lon:'-99.1330',place:'exterior',mount:'PTZ',brand:'Axis',m:'Q6135-LE',inst:'2024-11-02',tags:'exterior, PTZ',notes:'Ronda de presets cada 30 s',ips:'3',act:640,prof:'Calle / vía pública'},
+  {n:'Plaza Galerías · Estacionamiento',id:'CAM-014',vms:'VMS Centro',type:'video',on:true,st:'warn',g:'Estacionamiento',img:'estac',site:'Plaza Galerías',zone:'Nivel 1',addr:'',lat:'',lon:'',place:'exterior',mount:'fija',brand:'Dahua',m:'IPC-HDW3441',inst:'2025-06-20',tags:'estacionamiento',notes:'',ips:'Automático',act:410,prof:''},
+  {n:'Caseta México–Cuernavaca · Carril 3',id:'CAM-015',vms:'VMS Norte',type:'lpr',on:true,st:'on',g:'Casetas',img:'caseta1',site:'Autopista México–Cuernavaca',zone:'Caseta Tlalpan',addr:'Autopista México–Cuernavaca km 22',lat:'19.2414',lon:'-99.1695',place:'exterior',mount:'fija',brand:'Hikvision',m:'iDS-TCM403',inst:'2025-01-09',tags:'caseta, carril 3',notes:'',ips:'6',act:5120,prof:'Calle / vía pública'},
+  {n:'Paso peatonal · Insurgentes',id:'CAM-031',vms:'',type:'video',on:false,st:'off',g:'Accesos',img:'peatones',site:'Hospital Central',zone:'Acceso peatonal',addr:'',lat:'',lon:'',place:'exterior',mount:'fija',brand:'',m:'',inst:'',tags:'',notes:'Sin señal desde el 10/12',ips:'Automático',act:0,prof:''},
+  {n:'Caseta San Marcos · Entrada',id:'CAM-042',vms:'VMS Norte',type:'lpr',on:true,st:'on',g:'Casetas',img:'caseta2',site:'Autopista México–Puebla',zone:'Caseta San Marcos',addr:'Autopista México–Puebla km 48',lat:'19.2833',lon:'-98.8667',place:'exterior',mount:'fija',brand:'Hikvision',m:'iDS-TCM403',inst:'2025-01-09',tags:'caseta',notes:'',ips:'6',act:4380,prof:'Calle / vía pública'},
+  {n:'Caseta Chalco · Salida',id:'CAM-043',vms:'VMS Norte',type:'lpr',on:true,st:'on',g:'Casetas',img:'caseta3',site:'Autopista México–Chalco',zone:'Caseta Chalco',addr:'',lat:'19.2650',lon:'-98.8975',place:'exterior',mount:'fija',brand:'Dahua',m:'ITC413',inst:'2025-02-11',tags:'caseta',notes:'',ips:'6',act:3970,prof:''},
+  {n:'Cruce vial · Cámara de intersección',id:'CAM-050',vms:'',type:'video',on:true,st:'on',g:'Accesos viales',img:'cruce',site:'Corredor Insurgentes',zone:'Cruce',addr:'',lat:'',lon:'',place:'exterior',mount:'fija',brand:'Hanwha Vision',m:'XNO-8082R',inst:'2025-08-01',tags:'cruce',notes:'',ips:'4',act:1290,prof:'Calle / vía pública'},
+  {n:'Calle Balderas · Obra',id:'CAM-051',vms:'VMS Centro',type:'video',on:true,st:'on',g:'Centro histórico',img:'balderas',site:'Centro histórico',zone:'Balderas',addr:'Calle Balderas 44, Centro, CDMX',lat:'19.4339',lon:'-99.1474',place:'exterior',mount:'PTZ',brand:'Axis',m:'Q6075-E',inst:'2025-09-15',tags:'obra, PTZ',notes:'',ips:'Automático',act:220,prof:''}],
+ cfil:'Todas',cq:'',cgrp:'g',
+ ZT:[['Calzada','#2f6bea'],['Banqueta','#1f9d63'],['Cruce peatonal','#d4c21a'],['Estacionamiento','#8b5cf6'],['Carril de autobús','#e5484d'],['Ciclovía','#14b8a6'],['Entrada vehicular','#e9a21b'],['Área a vigilar','#f97316'],['Área a ignorar','#64748b']],
+ zones:{
+  'CAM-002':[{name:'Calzada 1',type:'Calzada',pts:[[.04,.6],[.96,.56],[.99,.98],[.01,.98]]},{name:'Banqueta 1',type:'Banqueta',pts:[[0,.5],[.28,.47],[.3,.58],[0,.62]]},{name:'Cruce 1',type:'Cruce peatonal',pts:[[.35,.66],[.62,.64],[.66,.78],[.33,.8]]}],
+  'CAM-001':[{name:'Calzada norte',type:'Calzada',pts:[[.1,.62],[.9,.6],[.98,.97],[.03,.97]]},{name:'Línea de conteo norte',type:'Línea de conteo',pts:[[.18,.78],[.84,.76]]}],
+  'CAM-003':[{name:'Explanada',type:'Área a vigilar',pts:[[.2,.55],[.8,.55],[.9,.95],[.1,.95]]}],
+  'CAM-015':[{name:'Carril 3',type:'Calzada',pts:[[.3,.55],[.7,.55],[.85,.98],[.15,.98]]}],'CAM-042':[{name:'Entrada',type:'Entrada vehicular',pts:[[.25,.6],[.75,.6],[.8,.95],[.2,.95]]}],
+  'CAM-050':[{name:'Calzada',type:'Calzada',pts:[[.05,.55],[.95,.55],[.98,.95],[.02,.95]]},{name:'Banqueta',type:'Banqueta',pts:[[.0,.45],[.25,.45],[.25,.55],[0,.55]]}]},
+ zcam:'CAM-002',zmode:null,zdraft:[],zpend:0,zundo:[],zsel:null,
+ ANL:[['Objeto abandonado',.3,'personas, mochilas, maletas',''],['Arma en mano',.4,'personas, armas',''],['Pelea / choque',.3,'personas, vehículos',''],['Color de vehículo',.1,'autos, camionetas, camiones',''],['Carril confinado',.1,'autos, autobuses','Carril de autobús'],['Cebra bloqueada',.1,'autos, camiones','Cruce peatonal'],['Aglomeraciones',.2,'personas',''],['Doble fila',.1,'autos','Calzada'],['Rango de edad',.2,'personas',''],['Caída de persona',.3,'personas',''],['Barrera / portón',.1,'barreras','Entrada vehicular'],['Género',.2,'personas',''],['Prenda en la cabeza',.2,'personas',''],['Atasco',.1,'autos, camiones, autobuses','Calzada'],['Cruce imprudente',.1,'personas','Calzada'],['Aforo por tipo de objeto',.1,'personas, autos, bicicletas',''],['Obstáculo en la calzada',.2,'objetos','Calzada'],['Circulación por vereda',.1,'motocicletas, bicicletas','Banqueta'],['Aparcamiento en vereda',.1,'autos','Banqueta'],['Vehículo detenido en calzada',.1,'autos, camiones','Calzada'],['Tipo de vehículo de dos ruedas',.1,'motocicletas, bicicletas',''],['Sentido contrario',.1,'autos, motocicletas','Calzada'],['Atributos de persona (PromptPAR)',.5,'personas','']],
+ APROF:{'Calle / vía pública':{13:'live',14:'live',19:'live',21:'live',7:'live',5:'later',3:'later',17:'later',18:'later'},'Tienda / retail':{0:'live',6:'live',9:'live',15:'live',8:'later',11:'later',22:'later'}},
+ anl:{},acam:'CAM-002',atab:'cams',adet:13,agrp:[],
+ layouts:[
+  {n:'Centro de mando',c:['CAM-001','CAM-002','CAM-003','CAM-014','CAM-015','CAM-031','CAM-042','CAM-043','CAM-050']},
+  {n:'Accesos LPR',c:['CAM-001','CAM-002','CAM-015','CAM-042']},
+  {n:'Casetas',c:['CAM-015','CAM-042','CAM-043']},
+  {n:'Centro histórico',c:['CAM-003','CAM-051']}],
+ layEdit:null,lq:'',lvms:'',
+ tests:[
+  {n:'Humo en bodega, cámara 12',file:'bodega-cam12.mp4',from:'Desde perfil: Tienda / retail',date:'10/12/2026 18:20',dur:'2:14',st:'Terminada',det:[['Personas',14],['Vehículos',0],['Humo',1]],al:[['Fuego y humo','01:12'],['Objeto abandonado','01:48']],img:'racks'},
+  {n:'Cruce imprudente Insurgentes',file:'insurgentes-tarde.mp4',from:'Desde cámara: Av. Insurgentes · Cruce Sur',date:'09/12/2026 13:05',dur:'5:00',st:'Terminada',det:[['Personas',86],['Vehículos',212],['Bicicletas',9]],al:[['Cruce imprudente','00:41'],['Cruce imprudente','02:16'],['Cebra bloqueada','03:30']],img:'peatones'},
+  {n:'Atasco en caseta Chalco',file:'chalco-hora-pico.mp4',from:'Desde cámara: Caseta Chalco · Salida',date:'08/12/2026 08:47',dur:'8:20',st:'Terminada',det:[['Vehículos',534],['Personas',12]],al:[['Atasco','04:02']],img:'caseta3'},
+  {n:'Aglomeración en explanada',file:'explanada-evento.mp4',from:'Desde cámara: Centro histórico PTZ',date:'11/12/2026 09:10',dur:'12:30',st:'En cola',det:[],al:[],img:'centro'}],
+ srvs:[
+  {n:'SRV-MGT-01',r:'Gestión',ip:'10.10.0.5',cpu:34,ram:58,disk:41,cams:0,max:0,up:'82 d',st:'on'},
+  {n:'SRV-REC-01',r:'Grabación',ip:'10.10.0.11',cpu:61,ram:72,disk:87,cams:64,max:96,up:'41 d',st:'on'},
+  {n:'SRV-REC-02',r:'Grabación',ip:'10.10.0.12',cpu:48,ram:66,disk:93,cams:58,max:96,up:'41 d',st:'warn'},
+  {n:'SRV-LPR-01',r:'Analítica LPR',ip:'10.10.0.21',cpu:77,ram:69,disk:38,cams:20,max:24,up:'19 d',st:'on'},
+  {n:'SRV-LPR-02',r:'Analítica LPR',ip:'10.10.0.22',cpu:71,ram:64,disk:35,cams:18,max:24,up:'19 d',st:'on'},
+  {n:'SRV-STR-01',r:'Streaming',ip:'10.10.0.31',cpu:22,ram:40,disk:12,cams:0,max:0,up:'7 d',st:'off'}],
+ perms:['Ver en vivo','Reproducir','Exportar','PTZ','LPR'],
+ clients:[
+  {n:'Municipio Norte',u:24,v:'31/12/2027',ct:'Laura Méndez',grp:[['Accesos viales',[1,1,1,1,1]],['Centro histórico',[1,1,0,1,0]],['Escuelas',[1,0,0,0,0]]]},
+  {n:'Plaza Galerías',u:9,v:'30/06/2027',ct:'Ana Torres',grp:[['Estacionamiento',[1,1,1,0,1]],['Pasillos',[1,1,0,0,0]]]},
+  {n:'Hospital Central',u:6,v:'15/03/2027',ct:'Mariana Pérez',grp:[['Urgencias',[1,1,0,0,0]],['Accesos',[1,1,1,0,1]]]},
+  {n:'Parque Industrial',u:12,v:'31/12/2026',ct:'Ricardo Gómez',grp:[['Casetas',[1,1,1,1,1]],['Perímetro',[1,1,0,1,0]]]}],
+ selCli:0,
+ ret:[{t:'Video continuo',d:30,mx:180},{t:'Clips de evento',d:90,mx:365},{t:'Lecturas LPR (registro)',d:365,mx:1095},{t:'Imágenes de placa',d:180,mx:730},{t:'Exportaciones',d:15,mx:90},{t:'Bitácora de auditoría',d:730,mx:1825}],
+ vols:[['SRV-REC-01 · /vol1',87,'48 TB'],['SRV-REC-02 · /vol1',93,'48 TB'],['SRV-LPR · /imagenes',38,'12 TB'],['Archivo frío · NAS',52,'120 TB']],
+ PROVS:['NX_WITNESS','UNIVIEW','QualComm','DAHUA','SCYLLA','FRIGATE','FLIR'],
+ vms:[
+  {n:'VMS Centro',prov:'NX_WITNESS',url:'http://nx-centro:7001',app:'saimon-centro',desc:'Centro histórico y Balderas',on:true,conn:'ok',extra:['Cámara 01 · Zócalo','Cámara 07 · Bellas Artes'],date:'2025-03-02'},
+  {n:'VMS Norte',prov:'DAHUA',url:'https://dss-norte:443',app:'',desc:'',on:true,conn:'ok',extra:['Canal 12 · Lindavista'],date:'2025-01-08',org:'001',ctype:'web',ttl:'3600',scheme:'HLS'},
+  {n:'Scylla Casetas',prov:'SCYLLA',url:'https://scylla-casetas:8443',app:'',desc:'',on:true,conn:'ok',extra:[],date:'2025-06-11',dstream:'main',cver:'2.4',wall:true},
+  {n:'FLIR Perímetro',prov:'FLIR',url:'http://flir-perimetro:8080',app:'',desc:'Térmicas del parque industrial',on:false,conn:'error',extra:[],date:'2025-09-20'}],
+ vq:'',vsort:'Más nuevo',
+ MODELS:[
+  ['Ruta en vivo',[['Detector de objetos','YOLOv8-L · 640 px','En uso',2.1,true,1],['Rastreador de objetos','ByteTrack','En uso',0.2,true,0],['Lector de placas (LPR)','ANPR-MX v3','En uso',1.4,true,1],['Clasificador de vehículos','EfficientNet-B2','En uso',0.6,true,1]]],
+  ['Expertos sobre fotos',[['Atributos de persona (PromptPAR)','PromptPAR ViT-B','En uso',1.8,true,1],['Color de vehículo','ResNet-34','En uso',0.1,true,1],['Rango de edad y género','MiVOLO','Sin uso',0.9,false,1],['Arma en mano','YOLOv8-M weapons','En uso',1.1,true,1]]],
+  ['Detectores de imagen completa',[['Fuego y humo','D-Fire YOLO','En uso',0.7,true,1],['Pelea / choque','X3D-S','Sin uso',1.2,false,1]]],
+  ['Búsqueda semántica',[['Embeddings de imagen','CLIP ViT-L/14','En uso',2.4,true,1],['Búsqueda por texto','CLIP text encoder','En uso',0.5,true,0]]]],
+ mpend:0,
+ access:{'Municipio Norte':{groups:['Accesos viales','Centro histórico'],servers:[],cams:[]},'Plaza Galerías':{groups:['Estacionamiento'],servers:[],cams:[]},'Hospital Central':{groups:[],servers:[],cams:['CAM-031']},'Parque Industrial':{groups:['Casetas'],servers:['FLIR Perímetro'],cams:[]}},
+ acq:'',aclq:'',
+ rec:{dm:45,lm:45,di:45,li:45,time:'02:00',tz:'America/Mexico_City',last:'11/12/2026 02:00',trig:'Programado',upd:'02/12/2026 17:40'},
+ dash:{range:'24h',off:[],cut:'11/12/2026 08:40'},
+ rep:{sel:0,page:0,prm:{cut:'11/12/2026 08:40',cam:'Av. Reforma · Acceso Norte',tipo:'Multitud',q:'camioneta blanca',modo:'Híbrido',per:'Últimos 30 días',radio:'500',placa:'JKL-482-A',mes:'Noviembre 2026',agr:'Ubicación',sla:'95',sitio:'Todos'},hist:[[0,'Folio a5aca739 · Av. Reforma','lmendez','11/12/2026 07:35'],[2,'JKL-482-A · 30 días','lmendez','10/12/2026 17:02'],[3,'Noviembre 2026 · SLA 95%','admin','01/12/2026 06:00'],[4,'Noviembre 2026 · Todos','admin','01/12/2026 06:00']]},
+ provs:[
+  {id:'hik',n:'Hikvision',on:true,ok:true,ev:412,types:[['Detección de movimiento','Baja',false],['Cruce de línea','Media',true],['Intrusión de zona','Alta',true],['Manipulación de cámara','Alta',true],['Pérdida de video','Crítica',true],['Lectura de placa (ANPR)','Media',true]]},
+  {id:'dah',n:'Dahua',on:true,ok:true,ev:268,types:[['Detección de movimiento','Baja',false],['Merodeo','Media',true],['Objeto abandonado','Alta',true],['Conteo de personas','Baja',false],['Pérdida de video','Crítica',true]]},
+  {id:'axis',n:'Axis',on:false,ok:true,ev:0,types:[['Detección de movimiento','Baja',false],['Audio anómalo','Alta',false],['Manipulación de cámara','Alta',false],['Entrada digital','Media',false]]},
+  {id:'han',n:'Hanwha Vision',on:true,ok:false,ev:37,types:[['Intrusión de zona','Alta',true],['Cruce de línea','Media',true],['Disco de cámara lleno','Media',true]]},
+  {id:'sai',n:'Saimon Analytics (IA)',on:true,ok:true,ev:956,types:[['Placa en lista negra','Crítica',true],['Placa en lista REPUVE','Alta',true],['Placa no leída / obstruida','Media',true],['Vehículo en sentido contrario','Alta',true],['Aglomeración','Media',false],['Servidor fuera de línea','Crítica',true]]}],
+ selProv:'hik',chan:{Plataforma:true,Correo:true,Push:true,Webhook:false},
+};
+const camById=id=>S.cams.find(c=>c.id==id);
+const gridOf=n=>Math.max(1,Math.ceil(Math.sqrt(n)));
+const layHTML=(L,mini,edit)=>{const g=gridOf(L.c.length);let h='';for(let k=0;k<g*g;k++){const cam=camById(L.c[k]);const dnd=edit?` draggable="${!!cam}" data-tile="${k}"`:'';h+=cam?`<div class="ph"${dnd}>${IMG[cam.img]?`<img src="${IMG[cam.img][0]}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.classList.add('ko')" draggable="false">`:''}<span>${esc(cam.n)}</span>${edit?`<button class="tx" data-act="tileDel" data-id="${k}" aria-label="${T('Quitar')}">${ic('x')}</button>`:''}</div>`:`<div class="ph e"${dnd}><span>${edit?T('Arrastra una cámara aquí'):''}</span></div>`}
+ return `<div class="lay${mini?' mini':''}" style="grid-template-columns:repeat(${g},1fr);grid-template-rows:repeat(${g},1fr)">${h}</div>`};
+const layEditor=()=>{const L=S.layouts[S.layEdit];const g=gridOf(L.c.length);const avail=S.cams.filter(c=>(!S.lvms||c.vms==S.lvms));
+ return head('Editar layout','Arrastra cámaras a los mosaicos o intercambia mosaicos entre sí.',B('Volver','layBack','')+B('Guardar','laySave','','pri'))+
+ `<div class="grid gr"><div class="card"><div class="form" style="margin-bottom:14px">${F('Nombre *',I(L.n,`data-f="layName" placeholder="${T('ej. Entrada principal')}"`))}${F('Cuadrícula',I(`${g}×${g} · ${PL(L.c.length,'cámara','cámaras')}`,'disabled'))}</div>${layHTML(L,0,1)}</div>
+ <div class="card" style="align-self:start"><h2>${T('Cámaras disponibles')}</h2><p class="sub">${T('Elige y agrégalas a la cuadrícula, o arrástralas a un mosaico')}</p>${F('Servidor VMS',`<select data-act="lvms">${opt([['',T('Todos')],...S.vms.map(v=>[v.n,v.n])],S.lvms)}</select>`)}<div class="list" style="margin-top:10px;max-height:420px;overflow:auto">${avail.map(c=>`<label class="li" draggable="true" data-cam="${c.id}"><input type="checkbox" data-lc="${c.id}" ${L.c.includes(c.id)?'checked disabled':''}>${ph(c.img,'th sm')}<span style="flex:1">${esc(c.n)}<small>${c.id}</small></span></label>`).join('')}</div><button class="btn dk" data-act="layAdd" style="margin-top:12px;width:100%;justify-content:center">${ic('plus')}${T('Agregar a la cuadrícula')}</button></div></div>`};
+const usersTab=()=>{const q=S.uq.toLowerCase();const rows=S.users.filter(u=>!q||(u.u+u.n+u.ln+u.e).toLowerCase().includes(q));
+ return `${S.addUser?`<form class="card" id="fuser"><h2>${T('Agregar usuario')}</h2><p class="sub">${T('Los campos con * son obligatorios')}</p><div class="form">${F('Usuario *',I('','required data-f="u" autocomplete="off"'))}${F('Correo *',I('','type="email" required data-f="e"'))}${F('Nombre',I('','data-f="n"'))}${F('Apellido',I('','data-f="ln"'))}${F('Tipo de cuenta *',S_(S.accTypes.map(x=>[x,T(x)]),'Usuario','data-f="type"'))}${F('Contraseña inicial *',I('','type="password" required data-f="pw" autocomplete="new-password"'))}${F('Cliente *',S_(S.clients.map(c=>[c.n,c.n]),S.clients[0].n,'data-f="cli"'))}</div><div class="fld" style="margin-top:12px">${T('Qué puede ver en SAIMON *')}<div class="chips">${S.profiles.map(p=>`<label class="tg"><input type="checkbox" data-np="${esc(p.n)}" ${p.n=='Operador'?'checked':''}>${esc(T(p.n))}</label>`).join('')}</div></div><div class="row" style="justify-content:flex-end;gap:8px;margin-top:14px"><button type="button" class="btn" data-act="addUser">${T('Cancelar')}</button><button class="btn pri">${T('Guardar')}</button></div></form>`:''}
+ <div class="card"><input class="inp" data-q="ufil" placeholder="${T('Buscar')}" value="${esc(S.uq)}" style="width:100%;margin-bottom:10px" aria-label="${T('Buscar')}"><div class="scroll"><table class="stack"><thead><tr><th>${T('Usuario')}</th><th>${T('Nombre')}</th><th>${T('Perfiles')}</th><th>${T('Cliente')}</th><th>${T('Tipo de cuenta')}</th><th>${T('Estado')}</th><th></th></tr></thead><tbody>${rows.map(u=>{const i=S.users.indexOf(u);return `<tr><td><div class="row"><span class="av" style="width:32px;height:32px">${esc((u.n[0]||'')+(u.ln[0]||''))}</span><b style="font-weight:500">${esc(u.u)}</b></div></td><td>${esc(u.n+' '+u.ln)}<small style="display:block;color:var(--mute)">${esc(u.e)}</small></td><td><div class="row" style="gap:4px;flex-wrap:wrap">${u.prof.map(p=>`<span class="tag bl">${esc(T(p))}</span>`).join('')}</div></td><td>${esc(u.cli)}</td><td>${T(u.type)}</td><td><span class="row" style="gap:8px">${sw(u.on,'uon',i,T('Activo'))}<small style="color:var(--mute)">${T(u.on?'Activo':'Inactivo')}</small></span></td><td class="n"><div class="row acts"><button class="ib sm" data-act="editUser" data-id="${i}" aria-label="${T('Editar')}" title="${T('Editar')}">${ic('edit')}</button><button class="ib sm" data-act="delUser" data-id="${i}" aria-label="${T('Eliminar')}" title="${T('Eliminar')}">${ic('trash')}</button></div></td></tr>`}).join('')||`<tr><td colspan="7" class="empty">${T('Sin resultados.')}</td></tr>`}</tbody></table></div></div>`};
+const profTab=()=>{const P=S.profiles[S.selProf];const dis=P.global?' disabled':'';const q=S.pq.toLowerCase();const groups=[...new Set(S.cams.map(c=>c.g))];const bySrv=[...new Set(S.cams.map(c=>c.vms||''))];
+ return `<div class="grid gs"><div class="card"><h2>${T('Perfiles')}</h2><p class="sub">${T('Qué secciones y cámaras ve cada perfil')}</p><div class="list">${S.profiles.map((p,k)=>`<button class="li${k==S.selProf?' on':''}" data-act="selProf" data-id="${k}"><span style="flex:1">${esc(T(p.n))}<small>${PL(S.users.filter(u=>u.prof.includes(p.n)).length,'usuario','usuarios')}</small></span>${p.global?'<span class="tag bl">GLOBAL</span>':''}</button>`).join('')}</div></div>
+ <div class="card"><div class="form">${F('Nombre del perfil',I(T(P.n),'data-f="pn"'+dis))}</div>${P.global?`<p class="tag bl" style="margin:12px 0">${T('Perfil global: ve todas las secciones y todas las cámaras.')}</p>`:''}<label class="chk"><input type="checkbox" data-pmu ${P.mu?'checked':''}${dis}>${T('Gestiona usuarios')}</label>
+ ${sec('Secciones visibles')}<div class="chips">${S.SECS.map(s=>`<button class="tg${P.global||(P.secs||[]).includes(s)?' on':''}" data-act="psec" data-id="${esc(s)}" aria-pressed="${P.global||(P.secs||[]).includes(s)}"${dis}>${T(s)}</button>`).join('')}</div>
+ ${sec('Cámaras visibles')}<label class="chk"><input type="checkbox" data-act="pall" ${P.all?'checked':''}${dis}>${T('Todas las cámaras')}</label>
+ ${P.all?'':`<input class="inp" data-q="prof" placeholder="${T('Buscar grupo o cámara')}" value="${esc(S.pq)}" style="width:100%;margin:8px 0" aria-label="${T('Buscar')}"><div class="grid g2" style="gap:16px"><div><div class="sec" style="margin-top:4px">${T('Grupos')}</div>${groups.filter(g=>!q||g.toLowerCase().includes(q)).map(g=>`<label class="chk"><input type="checkbox" data-pg="${esc(g)}" ${P.groups.includes(g)?'checked':''}>${esc(T(g))} <small style="color:var(--mute)">${S.cams.filter(c=>c.g==g).length}</small></label>`).join('')}</div><div><div class="sec" style="margin-top:4px">${T('Cámaras individuales')}</div>${bySrv.map(sv=>{const cs=S.cams.filter(c=>(c.vms||'')==sv&&(!q||c.n.toLowerCase().includes(q)));return cs.length?`<small style="color:var(--mute);display:block;margin-top:6px">${esc(sv||T('Sin VMS (URL manual)'))}</small>${cs.map(c=>`<label class="chk"><input type="checkbox" data-pc="${c.id}" ${P.cams.includes(c.id)?'checked':''}>${esc(c.n)}</label>`).join('')}`:''}).join('')}</div></div>`}
+ <div class="row" style="justify-content:flex-end;margin-top:16px">${P.global?'':B('Guardar cambios','profSave','','pri')}</div></div></div>`};
+const teamTab=()=>{const C=S.clients[S.teamCli];const us=S.users.filter(u=>u.cli==C.n);const cams=S.cams.filter(c=>C.grp.some(g=>g[0]==c.g));
+ return `<div class="card"><div class="row" style="flex-wrap:wrap;gap:12px;align-items:flex-end"><label class="fld" style="min-width:240px">${T('Cliente')}<select data-act="teamCli">${opt(S.clients.map((c,k)=>[k,c.n]),S.teamCli)}</select></label><p style="flex:1 1 300px;margin:0;color:var(--mute);font-size:14px">${T('El supervisor reparte entre los usuarios del cliente las cámaras que el cliente tiene asignadas en Acceso por cliente.')}</p></div>
+ ${!us.length?`<div class="empty">${T('Este cliente todavía no tiene usuarios.')}</div>`:!cams.length?`<div class="empty">${T('Este cliente no tiene cámaras asignadas en Acceso por cliente.')}</div>`:`<div class="scroll" style="margin-top:14px"><table><thead><tr><th>${T('Usuario')}</th>${cams.map(c=>`<th style="text-align:center;white-space:normal;min-width:110px">${esc(c.n)}</th>`).join('')}</tr></thead><tbody>${us.map(u=>`<tr><td>${esc(u.n+' '+u.ln)}<small style="display:block;color:var(--mute)">${esc(u.u)}</small></td>${cams.map(c=>`<td><label class="check"><input type="checkbox" data-team="${esc(u.u)}|${c.id}" ${(S.team[u.u]||[]).includes(c.id)?'checked':''} aria-label="${esc(u.u)}: ${esc(c.n)}"></label></td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="row" style="justify-content:flex-end;margin-top:14px">${B('Guardar cambios','teamSave','','pri')}</div>`}</div>`};
+/* ---------- drawer (homologated editor) ---------- */
+let DR=null;
+function openDrawer(cfg){DR={vals:{},...cfg,tab:cfg.tab||cfg.tabs()[0][0]};drawDrawer();$('#drawer').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('open');setTimeout(()=>$('#drawer .tab.on')?.focus(),50)}
+function drawDrawer(){if(!DR)return;const tabs=DR.tabs();if(!tabs.find(t=>t[0]==DR.tab))DR.tab=tabs[0][0];const cur=tabs.find(t=>t[0]==DR.tab);
+ $('#drawer').innerHTML=`<div class="dh"><div style="flex:1"><h2>${esc(DR.title())}</h2><p>${DR.sub()}</p></div><button class="ib" data-act="closeDr" aria-label="${T('Cerrar')}">${ic('x')}</button></div>
+ <div class="tabs" role="tablist">${tabs.map(t=>`<button class="tab${t[0]==DR.tab?' on':''}" role="tab" aria-selected="${t[0]==DR.tab}" data-act="drTab" data-id="${t[0]}">${T(t[1])}</button>`).join('')}</div>
+ <div class="db">${cur[2]()}</div>
+ <div class="df">${DR.del?`<button class="btn red" data-act="drDel" style="margin-right:auto">${ic('trash')}${T('Eliminar')}</button>`:''}<button class="btn" data-act="closeDr">${T(DR.hideSave?'Cerrar':'Cancelar')}</button>${DR.extra?DR.extra():''}${DR.hideSave?'':`<button class="btn pri" data-act="drSave">${T(DR.saveLabel||'Guardar cambios')}</button>`}</div>`}
+function closeDrawer(){DR=null;$('#drawer').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');$('#scrim').classList.remove('open')}
+
+const grpList=()=>[...new Set(S.cams.map(c=>c.g))];
+const camDrawer=(c,isNew)=>openDrawer({del:!isNew,c,isNew,mode:c.vms?'vms':'manual',
+ title:()=>isNew?T('Agregar cámara'):(c.n||T('Cámara nueva')),sub:()=>isNew?T('Por URL RTSP o eligiéndola de un servidor VMS. La resolución y el códec los detecta el sistema.'):`${c.id}${c.vms?' · '+esc(c.vms):''}`,
+ tabs:()=>[
+  ['gen','General',()=>`<div class="fld" style="margin-bottom:14px">${T('Cómo se agrega')}<div class="seg">${[['manual','Ingresar URL manualmente'],['vms','Elegir de un VMS']].map(o=>`<button class="${DR.mode==o[0]?'on':''}" data-act="camMode" data-id="${o[0]}">${T(o[1])}</button>`).join('')}</div></div>
+   <div class="fld" style="margin-bottom:14px">${T('Tipo de cámara')}<div class="seg">${[['video','Cámara de video'],['lpr','Cámara con LPR']].map(o=>`<button class="${c.type==o[0]?'on':''}" data-act="camType" data-id="${o[0]}">${T(o[1])}</button>`).join('')}</div><small style="font-size:13px">${T(c.type=='lpr'?'Incluye lectura de placas: se habilita la pestaña LPR.':'Solo video: vista en vivo, grabación y analítica.')}</small></div>
+   <div class="form">${F('Nombre',I(DR.vals.n??c.n,`data-f="n" placeholder="${T('Vacío = código automático cam-…')}"`))}${F('Grupo',I(c.g,'list="grpList"')+`<datalist id="grpList">${grpList().map(g=>`<option value="${esc(g)}">`).join('')}</datalist>`)}
+   ${DR.mode=='vms'?F('Servidor VMS *',S_(S.vms.map(v=>[v.n,v.n]),c.vms||S.vms[0].n))+F('Cámara *',S_([[c.n||'',c.n||T('Elige una cámara')],...S.vms.flatMap(v=>v.extra).map(x=>[x,x])],c.n))+F('URL RTSP (la resuelve el servidor)',I('rtsp://vms-centro:554/'+c.id.toLowerCase(),'disabled'),2):F('URL RTSP *',I(c.vms?'':'rtsp://usuario:contraseña@10.20.1.50:554/stream1','placeholder="rtsp://user:password@host:554/path"'),2)}</div>
+   <div style="margin-top:14px"><button class="btn sm" data-act="probe">${ic('ref')}${T('Probar conexión')}</button></div>`],
+  ['loc','Ubicación',()=>`<div class="fld">${T('Buscar dirección')}<input placeholder="${T('Calle, número, colonia')}" value="${esc(c.addr)}"></div>
+   <div class="map">${ph(c.img)}<div class="pin">${ic('pin')}</div><div class="seg mapseg"><button class="on">${T('Mapa')}</button><button>${T('Satélite')}</button></div></div>
+   <div class="form">${F('Latitud',I(c.lat))}${F('Longitud',I(c.lon))}<div class="fld" style="justify-content:flex-end"><div class="row" style="gap:8px"><button class="btn sm">${ic('pin')}${T('Fijar ubicación')}</button><button class="btn sm">${T('Quitar')}</button></div></div>${F('Sitio',I(c.site))}${F('Zona',I(c.zone))}${F('Dirección',I(c.addr),2)}</div>`],
+  ['hw','Tipo y equipo',()=>`<div class="form">${F('Instalación',S_(['sin definir','interior','exterior'],c.place))}${F('Montaje',S_(['sin definir','fija','PTZ'],c.mount))}${F('Marca',I(c.brand))}${F('Modelo',I(c.m))}</div>`],
+  ['op','Operación',()=>`<div class="form">${F('Instalada el',I(c.inst,'type="date"'))}${F('Etiquetas',I(c.tags,`placeholder="${T('ej. exterior, acceso')}"`))}${F('Notas',`<textarea>${esc(c.notes)}</textarea>`,2)}</div>`],
+  ...(c.type=='lpr'?[['lpr','LPR',()=>`<div class="form">${F('Región de placas',S_(['México (todas)','CDMX y Edomex','Frontera norte','Personalizada'],'México (todas)'))}${F('Dirección del carril',S_(['Entrada','Salida','Ambos sentidos'],'Entrada'))}${F('Confianza mínima (%)',I('85','inputmode="numeric"'))}${F('Carriles',S_(['1','2','3','4'].map(x=>[x,x]),'1'))}</div>${sec('Listas a comparar')}${S.lists.map(l=>`<label class="chk"><input type="checkbox" ${l.on?'checked':''}> <span class="d" style="color:${l.color}"></span>${esc(T(l.name))}</label>`).join('')}${sec('Evidencia')}${R('Guardar imagen de placa','Recorte de la placa en alta resolución',true,'pimg')}${R('Guardar imagen de contexto','Cuadro completo del vehículo',true,'cimg')}`]]:[]),
+ ],save:()=>{const n=(DR.vals.n??c.n??'').trim();c.n=n||('cam-'+Math.random().toString(36).slice(2,7));if(DR.mode=='manual')c.vms='';else if(!c.vms)c.vms=S.vms[0].n;if(isNew)S.cams.unshift(c);toast(T(isNew?'Cámara agregada':'Cámara actualizada'))}});
+
+const userDrawer=u=>openDrawer({del:true,
+ title:()=>u.n+' '+u.ln,sub:()=>`${esc(u.u)} · ${esc(u.e)}`,
+ tabs:()=>[['prof','Perfiles',()=>`<p style="color:var(--mute);margin-top:0">${T('Qué puede ver en SAIMON. Al editar un usuario solo se cambian sus perfiles.')}</p>${S.profiles.map(p=>`<label class="chk"><input type="checkbox" data-pf="${esc(p.n)}" ${u.prof.includes(p.n)?'checked':''}>${esc(T(p.n))}${p.global?` <span class="tag bl">GLOBAL</span>`:''}</label>`).join('')}`]],
+ save:()=>{u.prof=[...document.querySelectorAll('#drawer [data-pf]')].filter(x=>x.checked).map(x=>x.dataset.pf);if(!u.prof.length){toast(T('Elige al menos un perfil'));return false}toast(T('Perfiles actualizados'))}});
+
+const ATTR=['Arma en mano','Atributos de persona (PromptPAR)','Color de vehículo','Género','Prenda en la cabeza','Rango de edad','Tipo de vehículo de dos ruedas'];
+const STREET=[['Vehículo detenido en calzada','Calzada'],['Aparcamiento en vereda','Banqueta'],['Cruce imprudente','Calzada + Cruce peatonal'],['Atasco','Calzada'],['Sentido contrario','Calzada'],['Barrera / portón','Entrada vehicular'],['Obstáculo en la calzada','Calzada'],['Cebra bloqueada','Cruce peatonal'],['Doble fila','Calzada'],['Carril confinado','Carril de autobús'],['Circulación por vereda','Banqueta']];
+const testDrawer=()=>{const t={n:'',file:'',from:'',st:'En cola',det:[],al:[],img:'cruce'};openDrawer({saveLabel:'Ejecutar',
+ title:()=>T('Nueva prueba'),sub:()=>T('Sube un MP4 y ve qué detectaría SAIMON, sin tocar ninguna cámara.'),
+ tabs:()=>[
+  ['src','Origen',()=>`<label class="drop">${ic('up')}<b>${T('Arrastra un video o haz clic para elegirlo')}</b><small>${T('MP4, máximo 2048 MB y 900 s')}</small><input type="file" accept="video/mp4" hidden data-f="file"></label><div class="form" style="margin-top:12px">${F('Nombre de la prueba',I(DR.vals.n||'',`data-f="n" placeholder="${T('ej. humo en bodega, cámara 12')}"`),2)}${F('Importar desde cámara',S_([['','—'],...S.cams.map(c=>[c.n,c.n])],'','data-f="cam"'))}${F('o desde perfil',S_([['','—'],['Calle / vía pública',T('Calle / vía pública')],['Tienda / retail',T('Tienda / retail')]],''))}</div><p style="font-size:13px;color:var(--mute)">${T('Importar copia las zonas y analíticas de esa cámara o perfil.')}</p>${sec('Salida')}<label class="chk"><input type="checkbox" checked>${T('Generar un video con cuadros, atributos y alertas')}</label>`],
+  ['det','Detección',()=>`<div class="fld">${T('Confianza mínima')} <b id="confV" style="color:var(--ink)">15%</b><input type="range" min="1" max="99" value="15" data-act="conf" style="accent-color:var(--blue)"></div>${sec('Avanzado')}<div class="form">${F('Tamaño de imagen',S_(['640 px','1280 px','Automático'],'Automático'))}${F('Tamaño mínimo de foto (px²)',I('800','inputmode="numeric"'))}${F('Fotos por objeto',I('3','inputmode="numeric"'))}</div><p style="font-size:13px;color:var(--mute)">${T('Las cámaras usan 1 foto por objeto.')}</p><label class="chk"><input type="checkbox">${T('Ignorar objetos quietos')}</label>`],
+  ['attr','Atributos',()=>`${sec('Atributos de cada objeto')}${ATTR.map((a,i)=>R(a,'',i<2,'ta'+i)).join('')}${sec('Detectores de imagen completa')}${R('Fuego y humo','',true,'fire')}`],
+  ['zon','Zonas',()=>`<p style="color:var(--mute);margin-top:0">${T('Dibuja las zonas sobre el primer cuadro del video.')}</p><div class="zbox mini">${ph('cruce')}<svg viewBox="0 0 100 56.25" preserveAspectRatio="none"><polygon points="4,34 96,32 99,55 1,55" fill="#2f6bea55" stroke="#2f6bea" stroke-width=".5"/></svg></div><div class="chips" style="margin-top:10px">${S.ZT.slice(0,7).map(z=>`<button class="tg" style="--zc:${z[1]}"><i class="d" style="color:${z[1]}"></i>${T(z[0])}</button>`).join('')}</div>`],
+  ['rules','Reglas',()=>`${sec('Calle y accesos')}${STREET.map((a,i)=>`<div class="set"><div class="t">${T(a[0])}<small>${T('Necesita la zona: {z}',{z:a[1].split(' + ').map(x=>T(x)).join(' + ')})}</small></div>${sw(i<3,'tog','st'+i,T(a[0]))}</div>`).join('')}${sec('Reglas sobre objetos rastreados')}${R('Caída de persona','',false,'r0')}<div class="set"><div class="t">${T('Aforo por tipo de objeto')}<small>${T('Alerta cuando se supera el umbral')}</small></div><input class="inp sm" style="width:80px" value="50" aria-label="${T('Umbral')}">${sw(false,'tog','r1',T('Aforo por tipo de objeto'))}</div>${R('Objeto abandonado','',true,'r2')}${R('Aglomeraciones','',false,'r3')}`]],
+ save:()=>{t.n=(DR.vals.n||'').trim()||T('Prueba sin nombre');t.file=DR.vals.file||'';t.date=new Date().toLocaleString('es-MX',{hour12:false}).slice(0,17);t.dur='—';t.file=t.file||'video.mp4';t.from=T('Prueba manual');S.tests.unshift(t);toast(T('Prueba en cola'))}})};
+const resultDrawer=t=>openDrawer({hideSave:true,
+ title:()=>t.n,sub:()=>`${esc(t.file)} · ${esc(t.date)} · ${esc(t.dur)}`,
+ tabs:()=>[['res','Resultado',()=>t.st!='Terminada'?`<div class="empty">${T('La prueba está en cola. El resultado aparecerá aquí al terminar.')}</div>`:`<div class="zbox">${ph(t.img)}<div class="playbtn">${ic('play')}</div></div><p style="font-size:13px;color:var(--mute)">${T('Video generado con cuadros, atributos y alertas.')}</p>${sec('Objetos detectados')}<div class="kpis">${t.det.map(d=>`<div class="kpi"><b>${d[1]}</b><span>${T(d[0])}</span></div>`).join('')}</div>${sec('Alertas')}<div class="tl">${t.al.map(a=>`<div><span class="tag a" style="padding:2px 6px;height:24px"><i class="d"></i></span><span>${T(a[0])}<small>${T('Minuto {m}',{m:a[1]})}</small></span></div>`).join('')}</div>`],
+  ['cfg','Configuración',()=>`<div class="set"><div class="t">${T('Origen')}<small>${esc(t.from)}</small></div></div><div class="set"><div class="t">${T('Confianza mínima')}<small>15%</small></div></div><div class="set"><div class="t">${T('Tamaño de imagen')}<small>${T('Automático')}</small></div></div><div class="set"><div class="t">${T('Fotos por objeto')}<small>3</small></div></div>`]]});
+const PEXTRA={NX_WITNESS:[['RTSP user','Usuario RTSP'],['RTSP password','Contraseña RTSP','pw'],['App ID','App ID']],
+ DAHUA:[['orgCode','Código de organización base (orgCode) *'],['ctype','Tipo de cliente','sel',['web']],['ttl','Vigencia del token (s)'],['scheme','Esquema de stream','sel',['HLS','RTSP']],['RTSP user','Usuario RTSP'],['RTSP password','Contraseña RTSP','pw']],
+ SCYLLA:[['dstream','Stream predeterminado','sel',['main','sub']],['cver','Versión de cliente (X-Client-Version)'],['wall','Mostrar sus cámaras en el video wall','chk']],
+ QualComm:[['idurl','URL base de identidad'],['apiurl','URL base de operaciones API'],['thumb','URL base de miniaturas (EFS)'],['App ID','App ID'],['email','Correo'],['org','Organización']],
+ FLIR:[['RTSP user','Usuario RTSP'],['RTSP password','Contraseña RTSP','pw'],['pin','PIN de acceso','pw'],['vhost','Host del servidor de video']],
+ UNIVIEW:[['App ID','App ID']],FRIGATE:[['App ID','App ID']]};
+const vmsDrawer=(v,isNew)=>openDrawer({del:!isNew,prov:v.prov,saveLabel:'Guardar',
+ extra:()=>`<button class="btn" data-act="${isNew?'vmsSaveTest':'vtestDr'}">${ic('ref')}${T(isNew?'Guardar y probar':'Probar conexión')}</button>`,
+ title:()=>isNew?T('Agregar servidor VMS'):v.n,sub:()=>isNew?T('El formulario cambia según el proveedor elegido'):`${DR.prov} · ${esc(v.url)}`,
+ tabs:()=>[['con','Conexión',()=>{const pv=DR.prov;const noDesc=pv=='DAHUA'||pv=='SCYLLA';const ex=PEXTRA[pv]||[];
+  return `<div class="form">${F('Nombre del VMS *',I(DR.vals.n??v.n,'data-f="n"'),2)}${noDesc?'':F('Descripción',I(v.desc,`placeholder="${T('Opcional')}"`),2)}${F('Tipo de proveedor *',`<select data-act="vprov">${opt(S.PROVS.map(p=>[p,p]),pv)}</select>`)}${F('URL base *',I(DR.vals.url??v.url,'data-f="url" placeholder="http://central-server:8080"'))}${F('Usuario',I(isNew?'':'svc-saimon',`placeholder="${T('Obligatorio en algunos proveedores')}"`))}${isNew?'':F('Contraseña',I('********','type="password"'))}</div>
+  ${ex.length?sec('Campos de {p}',{p:pv}).replace('{p}',pv):''}<div class="form">${ex.map(f=>f[2]=='chk'?`<label class="chk" style="grid-column:1/-1"><input type="checkbox" ${v[f[0]]!==false?'checked':''}>${T(f[1])}</label>`:F(f[1],f[2]=='sel'?S_(f[3].map(x=>[x,x]),v[f[0]]||f[3][0]):I(f[2]=='pw'?'':(v[f[0]]??(f[0]=='App ID'?v.app:'')),f[2]=='pw'?'type="password"':''))).join('')}</div>`}]],
+ save:()=>{const n=(DR.vals.n??v.n??'').trim();const u=(DR.vals.url??v.url??'').trim();if(!n||!u){toast(T('Nombre y URL base son obligatorios'));return false}v.n=n;v.url=u;v.prov=DR.prov;if(isNew){v.date=new Date().toISOString().slice(0,10);v.on=true;v.conn=DR.tested?'ok':'—';v.extra=[];S.vms.unshift(v)}toast(T(isNew?'Servidor VMS agregado':'Servidor VMS actualizado'))}});
+const modelDrawer=m=>openDrawer({saveLabel:'Guardar (queda pendiente)',
+ title:()=>T(m[0]),sub:()=>esc(m[1]),
+ tabs:()=>[['cfg','Configuración',()=>`<div class="fld">${T('Argumentos (args)')}<textarea style="min-height:90px">--imgsz 640 --conf 0.25 --half</textarea></div><details class="ex"><summary>${T('Ver ejemplo')}</summary><code>--imgsz 640 --conf 0.25 --iou 0.45 --half --classes 0,1,2,3,5,7</code></details>
+ <div class="form" style="margin-top:12px">${F('Memoria de GPU (GB)',I(m[3],'inputmode="decimal"'))}</div>
+ <div class="fld" style="margin-top:12px">${T('Ajustes del proceso')}<textarea style="min-height:90px" placeholder="${T('Uno por línea: NOMBRE VALOR')}">BATCH_SIZE 8\nWORKERS 2</textarea></div><details class="ex"><summary>${T('Ver ejemplo')}</summary><code>BATCH_SIZE 8<br>WORKERS 2<br>CUDA_VISIBLE_DEVICES 0</code></details>`]],
+ save:()=>{S.mpend++;toast(T('Guardado: queda pendiente hasta aplicar los cambios'))}});
+const SER=[['veh','#2f6bea','Vehículos'],['per','#14b8a6','Personas'],['pla','#e9a21b','Placas leídas']];
+const fmt=n=>Math.round(n).toLocaleString(lang=='en'?'en-US':'es-MX');
+const series=k=>{const r=S.dash.range;const n=r=='24h'?24:r=='7d'?7:30;let seed=k=='veh'?7:k=='per'?13:29;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ return Array.from({length:n},(_,i)=>{if(r=='24h'){const h=i;const rush=Math.exp(-((h-8)**2)/6)+0.9*Math.exp(-((h-18.5)**2)/7)+0.35*Math.exp(-((h-13.5)**2)/8);const night=h<5?0.12:0.25;
+  const base=k=='veh'?5200:k=='per'?3100:1650;const shape=k=='per'?(0.2+Math.exp(-((h-13)**2)/18)+0.5*Math.exp(-((h-19)**2)/6)):(night+rush);return base*shape*(0.92+rnd()*0.16)}
+  const base=k=='veh'?82000:k=='per'?51000:27000;const dow=(i+(r=='7d'?4:0))%7;const wk=dow==5||dow==6?0.78:1;return base*wk*(0.9+rnd()*0.2)})};
+const xlab=i=>{const r=S.dash.range;if(r=='24h')return String(i).padStart(2,'0')+':00';const d=new Date(2026,11,11);d.setDate(d.getDate()-((r=='7d'?7:30)-1-i));return d.toLocaleDateString(lang=='en'?'en-US':'es-MX',{day:'numeric',month:'short'})};
+function drawChart(){const box=$('#dchart');if(!box)return;const s=box.querySelector('svg');const W=box.clientWidth,H=box.clientHeight;if(!W)return;
+ const m={l:52,r:16,t:14,b:30};const on=SER.filter(x=>!S.dash.off.includes(x[0]));const data=on.map(x=>[x,series(x[0])]);const n=series('veh').length;
+ const max=Math.max(1,...data.flatMap(d=>d[1]));const raw=max/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),nice=[1,2,2.5,5,10].map(f=>f*mag).find(v=>v>=raw);const top=nice*4;
+ const X=i=>m.l+(W-m.l-m.r)*(n==1?0:i/(n-1)),Y=v=>m.t+(H-m.t-m.b)*(1-v/top);
+ const ticks=[0,1,2,3,4].map(f=>f*nice);const tk=t=>t>=1000?(t/1000).toLocaleString(lang=='en'?'en-US':'es-MX',{maximumFractionDigits:1})+'k':fmt(t);const every=W<520?(n>12?Math.ceil(n/4):2):(n>12?Math.ceil(n/8):1);
+ let h=ticks.map(t=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end" class="ax">${tk(t)}</text>`).join('');
+ for(let i=0;i<n;i+=every)h+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" class="ax">${xlab(i)}</text>`;
+ h+=data.map(([x,v])=>`<path d="M${v.map((y,i)=>`${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join('L')}" fill="none" stroke="${x[1]}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
+ h+=`<line id="hl" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" stroke-dasharray="3 3" style="display:none"/>${data.map(([x],k)=>`<circle class="hd" data-k="${k}" r="4.5" fill="${x[1]}" stroke="var(--card)" stroke-width="2" style="display:none"/>`).join('')}<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent" id="hz"/>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h;
+ const hz=s.querySelector('#hz'),tip=$('#dtip');
+ hz.onmousemove=e=>{const r=s.getBoundingClientRect();const px=(e.clientX-r.left)*(W/r.width);const i=Math.max(0,Math.min(n-1,Math.round((px-m.l)/((W-m.l-m.r)/(n-1)))));
+  const hl=s.querySelector('#hl');hl.setAttribute('x1',X(i));hl.setAttribute('x2',X(i));hl.style.display='';
+  s.querySelectorAll('.hd').forEach(c=>{const d=data[c.dataset.k][1];c.setAttribute('cx',X(i));c.setAttribute('cy',Y(d[i]));c.style.display=''});
+  tip.innerHTML=`<b>${xlab(i)}</b>`+data.map(([x,v])=>`<div><i style="background:${x[1]}"></i>${T(x[2])}<span>${fmt(v[i])}</span></div>`).join('');tip.style.display='block';
+  const tx=X(i)/W*box.clientWidth;tip.style.left=Math.min(box.clientWidth-tip.offsetWidth-4,Math.max(4,tx+12))+'px'};
+ hz.onmouseleave=()=>{tip.style.display='none';s.querySelector('#hl').style.display='none';s.querySelectorAll('.hd').forEach(c=>c.style.display='none')}}
+const REPS=[
+ {id:'alerta',n:'Alerta de analítico',g:'Operación',p:1,need:'¿Qué está pasando, dónde y a qué hora?',to:'Supervisor, cliente',fq:'Bajo demanda',pages:2,inf:'Informe de Alerta'},
+ {id:'busqueda',n:'Coincidencias de búsqueda',g:'Operación',p:1,need:'¿Dónde y cuándo se ha visto un evento que coincida con características definidas?',to:'Supervisor',fq:'Bajo demanda',pages:1,inf:'Informe de Búsqueda de Interés'},
+ {id:'placa',n:'Rastreo de placa',g:'Operación',p:2,need:'¿Dónde y cuándo se ha visto un vehículo?',to:'Supervisor',fq:'Bajo demanda',pages:2,inf:'Informe de Trayectoria Vehicular'},
+ {id:'disp',n:'Disponibilidad de dispositivos',g:'Supervisión técnica',p:1,need:'¿Se cumple el SLA de cámaras?',to:'Supervisor técnico, cliente',fq:'Mensual',pages:2,inf:'Informe de Salud de Cámaras'},
+ {id:'cob',n:'Actividad analítica por cámara',g:'Supervisión técnica',p:2,need:'¿Está corriendo todo lo contratado en cada cámara?',to:'Supervisor técnico, cliente',fq:'Mensual',pages:2,inf:'Informe de Cobertura Analítica'}];
+const nowCut=()=>{const d=new Date();return d.toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:false})};
+const kv=rows=>`<div class="kv">${rows.map(r=>`<div class="k">${T(r[0])}:</div><div${r[2]?' class="pend"':''}>${r[1]}</div>`).join('')}</div>`;
+const tb=(hd,rows,numCols=[])=>`<table class="t"><thead><tr>${hd.map((h,i)=>`<th${numCols.includes(i)?' class="n"':''}>${T(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${numCols.includes(i)?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const PEND=()=>`<span class="pend">${T('Pendiente')}</span>`;
+const page=(R,i,body,gen)=>{const P=S.rep.prm;const wm=`${S.users[0].u.toUpperCase()}   10.20.0.15   ${P.cut}`;
+ return `<div class="pg"><div class="wm" aria-hidden="true">${Array.from({length:20},()=>`<div class="wm-row">${esc(wm)}   ${esc(wm)}</div>`).join('')}</div><div class="ct">
+ <img class="rlogo" src="assets/saimon-vision-logo.png" alt="Saimon Vision"><h1 class="rtitle">${T('Reporte de {r}',{r:T(R.n).toLowerCase()})}</h1><p class="rsub">${T('Saimon Vision · Plataforma de videoanálisis y centralización de seguridad')}</p><p class="rinf">${T(R.inf)}</p>${body}</div>
+ ${gen?`<div class="strip">${T('Generado por Saimon Vision')}</div>`:''}<div class="rft"><span>${T('Información Confidencial')}</span><span>${T('Página {a} de {b}',{a:i+1,b:R.pages})}</span><span style="text-align:right">${esc(S.users[0].u.toUpperCase())} · ${esc(P.cut)}</span></div></div>`};
+const bar=t=>`<h2 class="rbar">${T(t)}</h2>`;
+const EV=(k,w,h,cap)=>`<figure style="margin:0;width:${w}px"><div class="ev" style="width:${w}px;height:${h}px">${ph(k,'evp')}</div>${cap?`<figcaption class="cap">${cap}</figcaption>`:''}</figure>`;
+const REPPAGES={
+ alerta:[P=>kv0([['Folio de la alerta','a5aca739-e413-4c8c-aa85-63a042b8f616'],['Fecha de la alerta','11/12/2026'],['Hora de la alerta','07:11:07'],['Duración','45 s'],['Fecha y hora de corte',P.cut],['Estado en cola',T('Nueva')]],[['Tipo de alerta',T(P.tipo)],['Descripción',T('4 personas juntas · 9 en escena')],['Confianza (score)','0.40'],['Motor de analítico','Saimon'],['VMS de origen','saimon-vms'],['Track','—']],'Identificación de la alerta')
+   +bar('Ubicación registrada')+kv([['Cámara',esc(P.cam)],['Dirección','Paseo de la Reforma 222, Juárez, CDMX'],['Fuente de ubicación',T('Cámara fija')]])
+   +bar('Resumen de la alerta')+`<div class="kv" style="row-gap:8px"><div class="k">${T('Resumen de hechos')}:</div><div>${T('El analítico Saimon detectó «{t}» en la cámara {c} el 11/12/2026 a las 07:11:07 CDMX, durante 45 s.',{t:T(P.tipo).toLowerCase(),c:esc(P.cam)})}</div><div class="k">${T('Puntos clave')}:</div><ul class="b"><li>${T('Tipo')}: ${T(P.tipo)}.</li><li>${T('Cámara')}: ${esc(P.cam)}.</li><li>${T('Duración')}: 45 s.</li></ul></div>`
+   +bar('Evidencia')+`<div style="display:flex;gap:24px;align-items:flex-start">${EV('reforma',432,243,esc(P.cam)+' · 07:11:07 CDMX')}${kv([['Caja de la detección','1117, 443, 1441, 634']])}</div>`,
+  P=>bar('Revisión de la alerta')+tb(['Perfil','Resultado','Fecha y hora','Comentario'],[[T('Monitorista'),PEND(),PEND(),PEND()],[T('Supervisor'),PEND(),PEND(),PEND()]])+`<p class="rnote">${T('Pendiente: la plataforma aún no guarda la confirmación o descarte de alertas.')}</p>`
+   +bar('Alarmas previas en la misma cámara')+tb(['Tipo','Fecha y hora','Cámara'],['11/12/2026 06:54:52','11/12/2026 06:06:28','10/12/2026 22:27:07','10/12/2026 21:39:38'].map(d=>[T(P.tipo),d,esc(P.cam)]))],
+ busqueda:[P=>kv0([['Usuario solicitante',esc(S.users[0].u)],['Fecha de la búsqueda','11/12/2026'],['Hora','08:37:08'],['Fecha y hora de corte',P.cut],['Folio de búsqueda',T('Pendiente'),1]],[['Consulta',esc(P.q)],['Modo',T(P.modo)],['Tipo',T('Auto (detectado: Vehículos)')],['Género',T('Todos')],['Motor',T('Todos')],['Periodo',T(P.per)]],'Identificación de la búsqueda')+`<p class="rnote">${T('Pendiente: la plataforma aún no asigna un folio a cada búsqueda.')}</p>`
+   +bar('Alcance de la búsqueda')+kv0([['Orden',T('Relevancia')],['Cámaras en alcance',T('{n} (Todas)',{n:S.cams.length})]],[['Radio',P.radio+' m'],['Cobertura por imagen',T('No aplica')]])
+   +bar('Resumen de resultados')+`<div class="kv" style="row-gap:6px"><div class="k">${T('Resumen de hechos')}:</div><div>${T('La búsqueda «{q}» en modo {m}, sobre {n} cámaras en un radio de {r} m, devolvió 24 coincidencias del motor Saimon con score entre 0.43 y 0.44.',{q:esc(P.q),m:T(P.modo).toLowerCase(),n:S.cams.length,r:P.radio})}</div></div>`
+   +bar('Coincidencias')+tb(['#','Evidencia','Fecha y hora','Cámara','Motor','Score'],[1,2,3,4].map((i)=>[i,`<div class="ev" style="width:96px;height:54px">${ph(['insurgentes','cruce','reforma','balderas'][i-1],'evp')}</div>`,PEND(),PEND(),'Saimon','0.44']),[0,5])+`<p class="rnote">${T('Mostrando {a} de {b} coincidencias',{a:4,b:24})}</p>`],
+ placa:[P=>kv0([['Placa',`<b>${esc(P.placa)}</b>`],['País','MX'],['Región','mx-cdmx'],['Periodo consultado',T(P.per)],['Fecha y hora de corte',P.cut]],[['Lecturas en el periodo','3'],['Primera lectura','10/12/2026 16:08:14'],['Última lectura','10/12/2026 16:22:33'],['Cámaras distintas','3'],['Confianza promedio','92.9 %']],'Identificación de la placa')
+   +bar('Vehículo')+kv0([['Marca','Volkswagen'],['Modelo','Jetta'],['Año','2015-2019']],[['Tipo',T('Sedán')],['Color',T('Negro')]])
+   +bar('Resumen del rastreo')+`<div class="kv" style="row-gap:6px"><div class="k">${T('Resumen de hechos')}:</div><div>${T('La placa {p} registró 3 lecturas en 3 cámaras: la última el 10/12/2026 a las 16:22:33 en la Caseta México–Cuernavaca, con rumbo sur.',{p:esc(P.placa)})}</div></div>`
+   +bar('Recorrido')+tb(['Evidencia','Fecha y hora','Cámara','Rumbo','Confianza'],[['insurgentes','10/12/2026 16:08:14','Av. Insurgentes · Cruce Sur','S · 205°','91.5 %'],['reforma','10/12/2026 16:15:41','Av. Reforma · Acceso Norte','S · 201°','94.2 %'],['caseta1','10/12/2026 16:22:33','Caseta México–Cuernavaca · Carril 3','S · 198°','93.0 %']].map(r=>[`<div class="ev" style="width:96px;height:54px">${ph(r[0],'evp')}</div>`,r[1],r[2],r[3],r[4]]),[4]),
+  P=>bar('Mapa del recorrido')+`<div class="ev" style="width:100%;height:420px;flex-direction:column;gap:6px"><b>${T('Mapa del recorrido')}</b><span class="pend">${T('Pendiente: el Mapa LPR está en preview.')}</span></div><p class="rnote">${T('El reporte no incluye datos del propietario del vehículo.')}</p>`],
+ disp:[P=>kv0([['Fecha y hora de corte',P.cut],['Periodo',T(P.mes)],['Agrupación',T(P.agr)],['SLA objetivo',P.sla+'%']],[['Total de cámaras','176'],['Lectores de placas (24 h)','227'],['Frames procesados','15,139,244']],'Identificación del reporte')
+   +bar('Estado de las cámaras')+tb(['Estado','Cámaras','Porcentaje','Significado'],[[T('Vivas'),'162','92 %',T('Con frames recientes.')],[T('Muertas'),'9','5 %',T('Con nodo y sin frames (caída).')],[T('Sin nodo'),'5','3 %',T('No asignadas a un nodo de procesamiento; no cuentan como falla.')]],[1,2])
+   +`<p class="rnote">${T('Disponibilidad sobre cámaras con nodo: {a} de {b} ({p} %). Cumplimiento del SLA ({s} %): {r}.',{a:162,b:171,p:'94.7',s:P.sla,r:94.7>=+P.sla?T('Cumple'):T('No cumple')})}</p>`
+   +bar('Estado por ubicación')+tb(['Ubicación','Cámaras','Vivas','Muertas','Sin nodo'],[['Municipio Norte',64,61,2,1],['Plaza Galerías',38,36,1,1],['Hospital Central',22,20,1,1],['Parque Industrial',52,45,5,2],[`<b>${T('Total')}</b>`,'<b>176</b>','<b>162</b>','<b>9</b>','<b>5</b>']],[1,2,3,4]),
+  P=>bar('Dispositivos con falla')+tb(['Dispositivo','Ubicación','Estado','Último frame'],[['Paso peatonal · Insurgentes','Hospital Central',T('Muerta · caída'),T('hace {n} d',{n:1})],['Plaza Galerías · Estacionamiento','Plaza Galerías',T('Degradada'),T('hace {n} min',{n:12})],['ITZACA013_1','Parque Industrial',T('Muerta · caída'),T('hace {n} d',{n:3})]])
+   +bar('Alertas recientes')+tb(['Dispositivo','Severidad','Tipo','Antigüedad'],[['CAM-031',T('Crítica'),T('Caída'),T('hace {n} h',{n:3})],['ITZACA013_1',T('Crítica'),T('Caída'),T('hace {n} h',{n:3})],['CAM-014',T('Alta'),T('Señal degradada'),T('hace {n} min',{n:12})]])],
+ cob:[P=>kv0([['Fecha y hora de corte',P.cut],['Periodo',T(P.mes)],['Sitio',T(P.sitio)]],[['Eventos totales','4,006,860'],['Eventos críticos','1,287'],['Cámaras con actividad reciente',T('{a} de {b}',{a:8,b:10})]],'Identificación del reporte')
+   +bar('Resumen de actividad')+`<div class="kv" style="row-gap:6px"><div class="k">${T('Resumen de hechos')}:</div><div>${T('Al corte se acumulan 4,006,860 eventos, 1,287 de ellos críticos. De 10 cámaras, 8 tienen actividad reciente y 2 no la registran.')}</div></div>`
+   +bar('Eventos por tipo')+tb(['Tipo de evento','Total'],[['Entradas','1,273,999'],['Salidas','1,270,916'],['Enriquecidos','908,841'],['Cruces','524,016'],['Detecciones','12,652'],['Permanencia estática','8,565'],['Personas','5,872'],['Críticos','1,287'],['Movimiento en área','318'],['Anomalía general','12']].map(r=>[T(r[0]),r[1]]),[1]),
+  P=>bar('Actividad por cámara')+tb(['Cámara','Eventos','Última actividad','Estado'],[...S.cams].sort((a,b)=>b.act-a.act).map(c=>[esc(c.n),fmt(c.act*820),c.act?T('hace {n} s',{n:49}):T('hace {n} d',{n:1}),c.act?T('Con actividad'):T('Sin actividad')]),[1])
+   +bar('Cobertura contratada frente a activa')+tb(['Cámara','Analíticos contratados','Analíticos activos','Cobertura'],S.cams.slice(0,3).map(c=>[esc(c.n),PEND(),PEND(),PEND()]))+`<p class="rnote">${T('Pendiente: la plataforma aún no tiene el catálogo de analíticos contratados por cámara.')}</p>`]};
+function kv0(a,b,title){return (title?bar(title):'')+`<div class="kv2">${kv(a)}${kv(b)}</div>`}
+const repParams=R=>{const P=S.rep.prm;const pers=['Últimas 24 horas','Últimos 7 días','Últimos 30 días','Todo'];
+ const f={alerta:F('Folio o cámara',`<select data-rp="cam">${opt(S.cams.map(c=>[c.n,c.n]),P.cam)}</select>`)+F('Tipo de alerta',`<select data-rp="tipo">${opt(['Multitud','Intrusión de zona','Placa en lista negra','Objeto abandonado'],P.tipo)}</select>`)+F('Fecha de la alerta',I('2026-12-11','type="date"')),
+  busqueda:F('Consulta',I(P.q,'data-rp="q"'))+F('Modo',`<select data-rp="modo">${opt(['Híbrido','Texto','Imagen'],P.modo)}</select>`)+F('Periodo',`<select data-rp="per">${opt(pers,P.per)}</select>`)+F('Radio (m)',I(P.radio,'data-rp="radio" inputmode="numeric"')),
+  placa:F('Placa',I(P.placa,'data-rp="placa" style="text-transform:uppercase"'))+F('Periodo',`<select data-rp="per">${opt(pers,P.per)}</select>`)+F('Región',`<select>${opt(['México (todas)','CDMX y Edomex'],'México (todas)')}</select>`),
+  disp:F('Periodo',`<select data-rp="mes">${opt(['Noviembre 2026','Octubre 2026','Septiembre 2026'],P.mes)}</select>`)+F('Agrupación',`<select data-rp="agr">${opt(['Ubicación','Servidor VMS','Cliente'],P.agr)}</select>`)+F('SLA objetivo (%)',I(P.sla,'data-rp="sla" inputmode="numeric"')),
+  cob:F('Periodo',`<select data-rp="mes">${opt(['Noviembre 2026','Octubre 2026','Acumulado a la fecha de corte'],P.mes)}</select>`)+F('Sitio',`<select data-rp="sitio">${opt(['Todos',...S.clients.map(c=>c.n)],P.sitio)}</select>`)}[R.id];
+ return `<div class="form">${f}</div>`};
+/* ---------- views ---------- */
+const V={
+lpr(){const L=S.lists.find(l=>l.id==S.selList);const q=S.q.toLowerCase();const rows=L.plates.filter(p=>!q||(p.p+T(p.r)+p.v).toLowerCase().includes(q));
+ return head('Listas LPR','Listas de placas que el motor LPR compara contra cada lectura y la acción que dispara cada coincidencia.',`<label class="btn" style="cursor:pointer">${ic('up')}${T('Importar CSV')}<input type="file" accept=".csv,.txt" id="csv" hidden></label>${B('Nueva lista','newList','plus','pri')}`)+
+ kpis([[S.lists.reduce((a,l)=>a+l.plates.length,0),'Placas registradas','b'],[`${S.lists.filter(l=>l.on).length}/${S.lists.length}`,'Listas activas'],['14','Coincidencias hoy','y'],['48,210','Lecturas en 24 h']])+
+ `<div class="ai"><b>${ic('spark')}${T('Resumen IA')}</b><span class="sepv"></span><p>${T('JKL-482-A de la lista negra pasó 3 veces hoy por Av. Reforma; la última, hace 4 minutos por el acceso norte.')}</p><button class="btn dk sm" data-go="alertas">${T('Ver alertas')}</button></div>
+ <div class="grid gs"><div class="card"><h2>${T('Listas')}</h2><p class="sub">${T('Selecciona para editar')}</p><div class="list">${S.lists.map(l=>`<button class="li${l.id==S.selList?' on':''}" data-act="selList" data-id="${l.id}"><span class="d" style="color:${l.color};width:10px;height:10px"></span><span style="flex:1"><span>${esc(T(l.name))}</span><small>${PL(l.plates.length,'placa','placas')} · ${T(l.act)}</small></span>${l.on?'':`<span class="tag">${T('Pausada')}</span>`}</button>`).join('')}</div></div>
+ <div class="card"><div class="row" style="flex-wrap:wrap"><div style="flex:1"><h2>${esc(T(L.name))}</h2><p class="sub" style="margin:0">${esc(T(L.desc))}</p></div><span class="row" style="gap:8px;font-size:14px">${T('Activa')} ${sw(L.on,'listOn',L.id,T('Lista activa'))}</span></div>
+ <div class="form" style="margin:16px 0">${F('Acción al coincidir',S_(['Alerta crítica','Alerta alta','Abrir pluma','Solo registro'],L.act,`data-act="listAct" data-id="${L.id}"`))}${F('Tolerancia de lectura',S_(['Exacta','1 carácter (O/0, I/1)','2 caracteres'],'1 carácter (O/0, I/1)'))}${F('Aplicar en',S_(['Todas las cámaras LPR','Solo accesos viales','Grupo personalizado'],'Todas las cámaras LPR'))}</div>
+ <form class="row" id="addPlate" style="flex-wrap:wrap;gap:8px;margin-bottom:12px"><input class="inp" id="np" placeholder="${T('Placa, ej. ABC-123-D')}" style="flex:1 1 150px" required><input class="inp" id="nr" placeholder="${T('Motivo')}" style="flex:2 1 180px"><input class="inp" id="nv" placeholder="${T('Vehículo')}" style="flex:2 1 160px"><button class="btn dk">${ic('plus')}${T('Agregar')}</button></form>
+ <input class="inp" id="q" placeholder="${T('Buscar placa, motivo o vehículo')}" value="${esc(S.q)}" style="width:100%;margin-bottom:6px">
+ <div class="scroll"><table class="stack"><thead><tr><th>${T('Placa')}</th><th>${T('Motivo')}</th><th>${T('Vehículo')}</th><th>${T('Agregada')}</th><th>${T('Vence')}</th><th></th></tr></thead><tbody>${rows.map(p=>`<tr><td><span class="plate">${esc(p.p)}</span></td><td>${esc(T(p.r))}</td><td>${esc(p.v)}</td><td class="n">${esc(p.a)}</td><td>${esc(T(p.e))}</td><td class="n"><button class="ib" style="width:36px;height:36px" data-act="delPlate" data-id="${esc(p.p)}" aria-label="${T('Eliminar')}">${ic('trash')}</button></td></tr>`).join('')||`<tr><td colspan="6" class="empty">${T('Sin placas que coincidan.')}</td></tr>`}</tbody></table></div></div></div>`},
+
+usuarios(){const tab=S.utab;
+ return head('Usuarios','Cuentas, perfiles de lo que cada quien ve en SAIMON y reparto de cámaras por equipo.',tab=='users'?B('Agregar','addUser','plus','pri'):tab=='prof'?B('Nuevo perfil','newProf','plus','pri'):'')+
+ `<div class="seg big">${[['users','Usuarios'],['prof','Perfiles'],['team','Cámaras del equipo']].map(t=>`<button class="${t[0]==tab?'on':''}" data-act="utab" data-id="${t[0]}">${T(t[1])}</button>`).join('')}</div>`+(tab=='users'?usersTab():tab=='prof'?profTab():teamTab())},
+
+camaras(){const f=S.cfil,q=S.cq.toLowerCase();const zc=c=>(S.zones[c.id]||[]).length;
+ const rows=S.cams.filter(c=>(f=='Todas'||(f=='Sin configurar'&&(!zc(c)||!c.prof||!c.lat))||(f=='Sin zonas'&&!zc(c))||(f=='Sin perfil'&&!c.prof)||(f=='Con LPR'&&c.type=='lpr'))&&(!q||(c.n+c.id+c.site+c.g).toLowerCase().includes(q)));
+ const key=c=>S.cgrp=='g'?c.g:(c.vms||T('Sin VMS (URL manual)'));const groups=[...new Set(rows.map(key))];
+ const vmsOnly=S.vms.reduce((a,v)=>a+v.extra.length,0);
+ return head('Cámaras','Alta por URL RTSP o desde un servidor VMS, ubicación, equipo y tipo (solo video o con LPR).',B('Ubicar por dirección','locate','pin')+B('Agregar cámara','newCam','plus','pri'))+
+ `<div class="card guide"><div class="row" style="flex-wrap:wrap;gap:8px"><b style="font-weight:600;margin-right:6px">${T('{a} agregadas · {b} solo en VMS',{a:S.cams.length,b:vmsOnly})}</b><span style="color:var(--mute);font-size:14px">${T('Guía de configuración')}</span></div><div class="steps">${[['servers','1','Servidor VMS'],['camaras','2','Cámaras'],['zonas','3','Zonas'],['analitica','4','Analítica'],['pruebas','5','Pruebas de video']].map((s,i)=>`${i?'<span class="arr">→</span>':''}<a href="#${s[0]}" class="step${s[0]=='camaras'?' on':''}"><i>${s[1]}</i>${T(s[2])}</a>`).join('')}</div></div>
+ <div class="card"><div class="bar2"><input class="inp" data-q="cfil" placeholder="${T('Buscar')}" value="${esc(S.cq)}" aria-label="${T('Buscar')}"><div class="seg">${['Todas','Sin configurar','Sin zonas','Sin perfil','Con LPR'].map(o=>`<button class="${o==f?'on':''}" data-act="cfil" data-id="${o}">${T(o)}</button>`).join('')}</div><div class="seg">${[['g','Por grupo'],['v','Por servidor VMS']].map(o=>`<button class="${o[0]==S.cgrp?'on':''}" data-act="cgrp" data-id="${o[0]}">${T(o[1])}</button>`).join('')}</div></div>
+ <div class="scroll"><table class="stack dense"><thead><tr><th></th><th>${T('Cámara')}</th><th>${T('Ubicación')}</th><th>${T('Equipo')}</th><th>${T('Tipo')}</th><th>${T('Estado')}</th><th>${T('Configuración')}</th><th class="n">${T('Img/s')}</th><th class="n">${T('Actividad')}</th><th>${T('Acciones')}</th></tr></thead><tbody>${groups.map(g=>`<tr class="gh"><td colspan="10">${esc(T(g))} <span>${rows.filter(c=>key(c)==g).length}</span></td></tr>`+rows.filter(c=>key(c)==g).map(c=>`<tr><td data-l="">${ph(c.img,'th')}</td><td>${esc(c.n)}<small style="display:block;color:var(--mute)">${c.id}${c.vms?' · '+esc(c.vms):''}</small></td><td>${c.site?esc(c.site):'<span style="color:var(--mute)">—</span>'}<small style="display:block;color:var(--mute)">${esc(c.zone||'')}${c.lat?'':' · '+T('sin ubicación')}</small></td><td>${c.brand?esc(c.brand+' '+c.m):'<span style="color:var(--mute)">—</span>'}<small style="display:block;color:var(--mute)">${T(c.mount)} · ${T(c.place)}</small></td><td><select class="inp sm" data-act="ctype" data-id="${c.id}" aria-label="${T('Tipo de cámara')}">${opt([['video',T('Solo video')],['lpr',T('Video + LPR')]],c.type)}</select></td><td>${c.on?stTag(c.st):`<span class="tag">${T('Apagada')}</span>`}</td><td><div class="row" style="gap:4px;flex-wrap:wrap">${zc(c)?`<span class="tag g">${PL(zc(c),'zona','zonas')}</span>`:`<span class="tag a">${T('Sin zonas')}</span>`}${c.prof?`<span class="tag bl">${T(c.prof)}</span>`:`<span class="tag a">${T('Sin perfil')}</span>`}</div></td><td class="n">${c.ips=='Automático'?T('Auto'):c.ips}</td><td class="n">${c.act.toLocaleString('es-MX')}<small style="display:block;color:var(--mute)">${T('eventos hoy')}</small></td><td><div class="row acts">${[['zonas','zone','Zonas'],['analitica','cpu','Analítica'],['editCam','edit','Editar'],['live','eye','Ver en vivo']].map(a=>`<button class="ib sm" data-act="${a[0]=='zonas'||a[0]=='analitica'?'goCam':a[0]}" data-id="${a[0]=='zonas'||a[0]=='analitica'?a[0]+'|'+c.id:c.id}" title="${T(a[2])}" aria-label="${T(a[2])}">${ic(a[1])}</button>`).join('')}${sw(c.on,'con',c.id,T('Encender / apagar'))}</div></td></tr>`).join('')).join('')||`<tr><td colspan="10" class="empty">${T('Sin resultados.')}</td></tr>`}</tbody></table></div></div>`},
+
+zonas(){const c=camById(S.zcam),Z=S.zones[c.id]||(S.zones[c.id]=[]);const types=[...S.ZT,['Línea de conteo','#ec4899']];const col=t=>(types.find(x=>x[0]==t)||[0,'#2f6bea'])[1];const H=56.25;
+ const poly=(z,i)=>{const p=z.pts.map(q=>`${q[0]*100},${q[1]*H}`).join(' ');const sel=S.zsel===i;return z.type=='Línea de conteo'?`<polyline points="${p}" fill="none" stroke="${col(z.type)}" stroke-width="${sel?1:.6}" stroke-dasharray="2 1"/>`:`<polygon points="${p}" fill="${col(z.type)}${sel?'88':'44'}" stroke="${col(z.type)}" stroke-width="${sel?.8:.4}"/>`};
+ const draft=S.zdraft.length?`<polyline points="${S.zdraft.map(q=>`${q[0]*100},${q[1]*H}`).join(' ')}" fill="none" stroke="#fff" stroke-width=".5" stroke-dasharray="1 .6"/>${S.zdraft.map((q,i)=>`<circle cx="${q[0]*100}" cy="${q[1]*H}" r="${i?.7:1.1}" fill="${i?'#fff':col(S.zmode)}" stroke="#000" stroke-width=".15"/>`).join('')}`:'';
+ return head('Zonas y líneas','Dibuja polígonos y líneas sobre una foto limpia de cada cámara. Las analíticas de calle dependen de estas zonas.')+
+ `<div class="grid gs"><div class="card"><h2>${T('Cámaras')}</h2><p class="sub">${T('Elige la cámara a marcar')}</p><div class="list">${S.cams.map(x=>`<button class="li${x.id==c.id?' on':''}" data-act="zcam" data-id="${x.id}">${ph(x.img,'th sm')}<span style="flex:1">${esc(x.n)}<small>${x.id} · ${PL((S.zones[x.id]||[]).length,'zona','zonas')}</small></span></button>`).join('')}</div></div>
+ <div class="card"><div class="row" style="flex-wrap:wrap;margin-bottom:12px"><div style="flex:1"><h2>${esc(c.n)}</h2><p class="sub" style="margin:0">${T('Foto limpia · hace 2 h')}</p></div><label class="fld" style="min-width:200px">${T('Imágenes de análisis por segundo')}<select data-act="zips">${opt([['Automático',T('Automático')],['3','3'],['4','4'],['6','6'],['Predeterminado',T('Predeterminado')]],String(c.ips))}</select></label></div>
+ <div class="fld">${T('¿Qué quieres marcar?')}<div class="chips">${types.map(t=>`<button class="tg${S.zmode==t[0]?' on':''}" data-act="zmode" data-id="${t[0]}"><i class="d" style="color:${t[1]}"></i>${t[0]=='Línea de conteo'?'+ ':''}${T(t[0])}</button>`).join('')}<button class="tg" data-act="zfree">${ic('edit')}${T('Dibujar a mano')}</button></div></div>
+ <div class="zbox${S.zmode?' drawing':''}" style="margin-top:12px">${ph(c.img)}<svg id="zsvg" viewBox="0 0 100 ${H}" preserveAspectRatio="none">${Z.map(poly).join('')}${draft}</svg>${S.zmode?`<div class="zhint">${T(S.zmode=='Línea de conteo'?'Haz clic en dos puntos para trazar la línea.':'Haz clic para agregar puntos; clic en el primer punto para cerrar la zona.')}</div>`:''}</div>
+ ${S.zmode?`<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><span style="flex:1;color:var(--mute);font-size:14px">${T('Marcando: {t}',{t:T(S.zmode)})} · ${PL(S.zdraft.length,'punto','puntos')}</span>${S.zdraft.length>=3&&S.zmode!='Línea de conteo'?B('Cerrar zona','zclose','','dk sm'):''}${B('Cancelar dibujo','zcancel','','sm')}</div>`:''}
+ <div class="sec">${T('Marcadas ({n})',{n:Z.length})}</div><div class="list">${Z.map((z,i)=>`<div class="li zli${S.zsel===i?' on':''}"><i class="d" style="color:${col(z.type)};width:12px;height:12px"></i>${S.zsel===i?`<input class="inp sm" data-zf="name" data-id="${i}" value="${esc(z.name)}" style="flex:1" aria-label="${T('Nombre')}"><select class="inp sm" data-act="ztype" data-id="${i}" aria-label="${T('Tipo')}">${opt(types.map(t=>[t[0],T(t[0])]),z.type)}</select>${B('Redibujar','zredraw','','sm',i)}`:`<span style="flex:1" data-act="zsel" data-id="${i}" role="button" tabindex="0">${esc(z.name)}<small>${T(z.type)}</small></span>${B('Editar','zsel','','sm',i)}`}<button class="ib sm" data-act="zdel" data-id="${i}" aria-label="${T('Eliminar')}">${ic('trash')}</button></div>`).join('')||`<div class="empty">${T('Aún no hay zonas en esta cámara.')}</div>`}</div>
+ <div style="margin-top:10px">${B('Agregar otra zona','zadd','plus','sm')}</div>
+ <div class="df" style="padding:14px 0 0;margin-top:14px">${B('Deshacer','zundo','ref','')}<button class="btn pri" data-act="zsave"${S.zpend?'':' disabled'}>${T('Guardar cambios ({n})',{n:S.zpend})}</button></div></div></div>`},
+
+analitica(){const key=S.acam;const isG=key.startsWith('g:');const c=isG?null:camById(key);const name=isG?key.slice(2):c.n;const cams=isG?S.cams.filter(x=>x.g==key.slice(2)):[c];
+ const zt=new Set(cams.flatMap(x=>(S.zones[x.id]||[]).map(z=>z.type)));const prof=isG?(S.agrpProf||{})[key]||'':c.prof;
+ const st=i=>(S.anl[key]||{})[i]??(S.APROF[prof]||{})[i]??'off';
+ const gpu=S.ANL.reduce((a,x,i)=>a+(st(i)=='live'?x[1]:0),0)*cams.length;const D=S.ANL[S.adet];
+ return head('Analítica por cámara','Enciende las analíticas que corren sobre cada cámara o grupo y revisa cuánta memoria de GPU consumen.')+
+ `<div class="pipe">${['Cámara','Detección','Seguimiento','Zonas y líneas','Eventos'].map((p,i)=>`${i?'<span class="arr">→</span>':''}<span class="pstep">${T(p)}</span>`).join('')}</div>
+ <div class="grid gs"><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="seg">${[['cams','Cámaras'],['groups','Grupos']].map(t=>`<button class="${S.atab==t[0]?'on':''}" data-act="atab" data-id="${t[0]}">${T(t[1])}</button>`).join('')}</div>${B('+ Grupo','newGrp','','sm')}</div><div class="list">${S.atab=='cams'?S.cams.map(x=>`<button class="li${x.id==key?' on':''}" data-act="acam" data-id="${x.id}">${ph(x.img,'th sm')}<span style="flex:1">${esc(x.n)}<small>${x.prof?T(x.prof):T('Sin perfil')}</small></span></button>`).join(''):[...new Set(S.cams.map(x=>x.g)),...S.agrp].filter((v,i,a)=>a.indexOf(v)==i).map(g=>`<button class="li${'g:'+g==key?' on':''}" data-act="acam" data-id="g:${esc(g)}"><span class="av" style="width:34px;height:34px">${ic('grid')}</span><span style="flex:1">${esc(T(g))}<small>${PL(S.cams.filter(x=>x.g==g).length,'cámara','cámaras')}</small></span></button>`).join('')}</div></div>
+ <div class="grid" style="align-content:start"><div class="card"><div class="row" style="flex-wrap:wrap;gap:12px"><div style="flex:1 1 220px"><h2>${esc(T(name))}</h2><p class="sub" style="margin:0">${isG?T('Grupo · {n} cámaras',{n:cams.length}):c.id}</p></div><label class="fld">${T('Perfil')}<span class="row" style="gap:6px"><select id="aprof" class="inp" style="min-width:190px">${opt([['',T('Sin perfil')],['Calle / vía pública',T('Calle / vía pública')],['Tienda / retail',T('Tienda / retail')]],prof)}</select>${B('Aplicar','aapply','','dk')}</span></label></div>
+ <div style="margin:14px 0"><div class="row" style="justify-content:space-between;font-size:14px"><span>${T('Memoria de GPU estimada')}</span><b class="n">${gpu.toFixed(1)} GB ${T('de {t}',{t:'24 GB'})}</b></div><div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,gpu/24*100)}%"></i></div></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>${T('Analítica')}</th><th>${T('Qué mira')}</th><th>${T('Zona necesaria')}</th><th class="n">GPU</th><th>${T('Estado')}</th></tr></thead><tbody>${S.ANL.map((a,i)=>`<tr class="click${S.adet==i?' sel':''}" data-act="adet" data-id="${i}"><td>${T(a[0])}</td><td style="color:var(--mute)">${T(a[2])}</td><td>${a[3]?(zt.has(a[3])?`<span class="tag g">${T(a[3])}</span>`:`<span class="tag a">${T('Falta: {z}',{z:T(a[3])})}</span>`):'<span style="color:var(--mute)">—</span>'}</td><td class="n">${a[1].toFixed(1)} GB</td><td><div class="seg mini">${[['off','Apagada'],['live','En vivo'],['later','Después']].map(o=>`<button class="${st(i)==o[0]?'on':''}" data-act="aset" data-id="${i}|${o[0]}">${T(o[1])}</button>`).join('')}</div></td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card"><h2>${T(D[0])}</h2><p class="sub">${T('Detalle de la analítica')}</p><div class="fld">${T('Cuándo analiza')}<div class="seg">${[['live','En vivo (en la cámara)'],['later','Después (sobre las fotos, en cola)']].map(o=>`<button class="${st(S.adet)==o[0]?'on':''}" data-act="aset" data-id="${S.adet}|${o[0]}">${T(o[1])}</button>`).join('')}</div></div>
+ <div class="set"><div class="t">${T('Qué mira')}<small>${T(D[2])}</small></div></div><div class="set"><div class="t">${T('Memoria de GPU')}<small>${D[1].toFixed(1)} GB</small></div></div><div class="set"><div class="t">${T('Cuándo se aplica')}<small>${T('Al momento')}</small></div></div><div class="set"><div class="t">${T('Viene de')}<small>${T('Predeterminado de SAIMON')}</small></div></div><div class="form" style="margin-top:8px">${F('Horario',S_(['Siempre (24 h, todos los días)','Lun–Vie 07:00–19:00','Solo nocturno 20:00–06:00'],'Siempre (24 h, todos los días)'))}</div></div></div></div>`},
+
+layouts(){if(S.layEdit!=null)return layEditor();const q=S.lq.toLowerCase();const L=S.layouts.map((l,i)=>[l,i]).filter(([l])=>!q||l.n.toLowerCase().includes(q));
+ return head('Layouts','Mosaicos con nombre que se abren en el video wall. La cuadrícula se calcula sola según el número de cámaras.',B('Nuevo layout','newLay','plus','pri'))+
+ `<div class="card"><input class="inp" data-q="lay" placeholder="${T('Buscar por nombre')}" value="${esc(S.lq)}" style="width:100%;margin-bottom:14px" aria-label="${T('Buscar')}"><div class="grid g3">${L.map(([l,i])=>{const g=gridOf(l.c.length);return `<div class="lcard">${layHTML(l,1)}<div class="row" style="margin-top:10px"><div style="flex:1"><b style="font-weight:600">${esc(T(l.n))}</b><small style="display:block;color:var(--mute)">${PL(l.c.length,'cámara','cámaras')} · ${g}×${g}</small></div></div><div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">${B('Editar','editLay','edit','sm',i)}${B('Abrir en el video wall','wall','mon','sm',i)}<button class="ib sm" data-act="delLay" data-id="${i}" aria-label="${T('Eliminar')}">${ic('trash')}</button></div></div>`}).join('')||`<div class="empty">${T('Sin resultados.')}</div>`}</div></div>`},
+
+pruebas(){return head('Pruebas de video','Banco de pruebas de analítica: sube un MP4 y ve qué detectaría SAIMON, sin tocar ninguna cámara.',B('Nueva prueba','newTest','plus','pri'))+
+ `<div class="card guide"><div class="steps">${[['servers','1','Servidor VMS'],['camaras','2','Cámaras'],['zonas','3','Zonas'],['analitica','4','Analítica'],['pruebas','5','Pruebas de video']].map((s,i)=>`${i?'<span class="arr">→</span>':''}<a href="#${s[0]}" class="step${s[0]=='pruebas'?' on':''}"><i>${s[1]}</i>${T(s[2])}</a>`).join('')}</div></div>
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th></th><th>${T('Prueba')}</th><th>${T('Origen')}</th><th>${T('Fecha')}</th><th class="n">${T('Duración')}</th><th>${T('Estado')}</th><th class="n">${T('Alertas')}</th><th></th></tr></thead><tbody>${S.tests.map((t,i)=>`<tr class="click" data-act="viewTest" data-id="${i}"><td data-l="">${ph(t.img,'th')}</td><td>${esc(t.n)}<small style="display:block;color:var(--mute)">${esc(t.file)}</small></td><td>${esc(t.from)}</td><td class="n" style="text-align:left">${esc(t.date)}</td><td class="n">${esc(t.dur)}</td><td>${t.st=='Terminada'?`<span class="tag g">${T('Terminada')}</span>`:`<span class="tag a">${T('En cola')}</span>`}</td><td class="n">${t.al.length}</td><td class="n">${B('Ver resultado','viewTest','','sm',i)}</td></tr>`).join('')}</tbody></table></div></div>`},
+servers(){const q=S.vq.toLowerCase();let L=S.vms.map((v,i)=>[v,i]).filter(([v])=>!q||(v.n+v.url+(v.app||'')+v.prov).toLowerCase().includes(q));
+ const so=S.vsort;L.sort((a,b)=>so=='A–Z'?a[0].n.localeCompare(b[0].n):so=='Z–A'?b[0].n.localeCompare(a[0].n):so=='Más antiguo'?a[0].date.localeCompare(b[0].date):b[0].date.localeCompare(a[0].date));
+ return head('Servidores VMS','Conexiones a los sistemas VMS de terceros de donde SAIMON toma las cámaras. El formulario cambia según el proveedor.',B('Actualizar','vref','ref')+B('Agregar servidor','newVms','plus','pri'))+
+ `<div class="card"><div class="bar2"><input class="inp" data-q="vms" placeholder="${T('Buscar por nombre, URL, App ID o proveedor')}" value="${esc(S.vq)}" aria-label="${T('Buscar')}"><label class="row" style="gap:8px;font-size:14px;color:var(--mute)">${T('Ordenar')}<select class="inp sm" data-act="vsort">${opt(['Más nuevo','Más antiguo','A–Z','Z–A'],so)}</select></label></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>${T('Nombre')}</th><th>${T('URL base')}</th><th>${T('Proveedor')}</th><th>App ID</th><th>${T('Estado')}</th><th>${T('Conexión')}</th><th>${T('Acciones')}</th></tr></thead><tbody>${L.map(([v,i])=>`<tr><td><b style="font-weight:500">${esc(v.n)}</b>${v.desc?`<small style="display:block;color:var(--mute)">${esc(v.desc)}</small>`:''}</td><td style="overflow-wrap:anywhere">${esc(v.url)}</td><td><span class="tag">${v.prov}</span></td><td>${esc(v.app||'—')}</td><td><span class="row" style="gap:8px">${sw(v.on,'von',i,T('Activo'))}<small style="color:var(--mute)">${T(v.on?'Activo':'Inactivo')}</small></span></td><td>${!v.on?`<span class="tag">${T('Sin probar')}</span>`:v.conn=='ok'?`<span class="tag g"><i class="d"></i>${T('Conectado')}</span>`:`<span class="tag r"><i class="d"></i>${T('Error de conexión')}</span>`}</td><td><div class="row acts"><button class="ib sm" data-act="vtest" data-id="${i}" title="${T('Probar conexión')}" aria-label="${T('Probar conexión')}">${ic('ref')}</button><button class="ib sm" data-act="editVms" data-id="${i}" title="${T('Editar')}" aria-label="${T('Editar')}">${ic('edit')}</button><button class="ib sm" data-act="delVms" data-id="${i}" title="${T('Eliminar')}" aria-label="${T('Eliminar')}">${ic('trash')}</button></div></td></tr>`).join('')||`<tr><td colspan="7" class="empty">${T('Sin resultados.')}</td></tr>`}</tbody></table></div></div>`},
+
+modelos(){const all=S.MODELS.flatMap(g=>g[1]);const used=all.filter(m=>m[4]).reduce((a,m)=>a+m[3],0);const cap=24,bud=20;
+ return head('Modelos','Inventario de los modelos de IA en servicio y su consumo de GPU. Los cambios se acumulan y se aplican juntos.',`<button class="btn pri" data-act="mapply"${S.mpend?'':' disabled'}>${T('Aplicar cambios pendientes ({n})',{n:S.mpend})}</button>`)+
+ `<div class="grid g2"><div class="card"><h2>${T('GPU 0')}</h2><p class="sub">NVIDIA L4 · 24 GB</p><div class="row" style="justify-content:space-between;font-size:14px"><span>${T('Presupuesto / capacidad')}</span><b class="n">${bud} / ${cap} GB</b></div><div class="bar" style="margin:6px 0 12px"><i style="width:${used/cap*100}%"></i></div><div class="kpis"><div class="kpi"><b>${used.toFixed(1)} GB</b><span>${T('Usado real')}</span></div><div class="kpi"><b>63%</b><span>${T('Cómputo')}</span></div></div></div>
+ <div class="card"><h2>${T('Costo al cliente')}</h2><p class="sub">${T('Según el consumo actual de GPU')}</p><div class="kpis"><div class="kpi b"><b>$0.81/h</b><span>${T('Por hora')}</span></div><div class="kpi y"><b>$591</b><span>${T('Proyección mensual')}</span></div></div></div></div>
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>${T('Nombre')}</th><th>${T('Estado')}</th><th>${T('Uso')}</th><th class="n">${T('Memoria')}</th><th>${T('Acciones')}</th></tr></thead><tbody>${S.MODELS.map((g,gi)=>`<tr class="gh"><td colspan="5">${T(g[0])} <span>${g[1].length}</span></td></tr>`+g[1].map((m,mi)=>`<tr><td>${T(m[0])}<details class="tech"><summary>${T('Detalles técnicos')}</summary>${esc(m[1])}</details></td><td>${m[5]?(m[4]?`<span class="tag g">${T('Encendido')}</span>`:`<span class="tag">${T('Apagado')}</span>`):`<span class="tag bl">${T('Fuera de la consola')}</span>`}</td><td>${T(m[2])}</td><td class="n">${m[3].toFixed(1)} GB</td><td>${m[5]?`<div class="row acts">${sw(m[4],'mon',gi+'|'+mi,T('Encendido'))}<button class="ib sm" data-act="editModel" data-id="${gi}|${mi}" title="${T('Editar')}" aria-label="${T('Editar')}">${ic('edit')}</button><button class="ib sm" data-act="mprev" data-id="${gi}|${mi}" title="${T('Versión anterior')}" aria-label="${T('Versión anterior')}">${ic('ref')}</button></div>`:`<small style="color:var(--mute)">${T('No editable')}</small>`}</td></tr>`).join('')).join('')}</tbody></table></div></div>`},
+
+acceso(){const q=S.aclq.toLowerCase();const C=S.clients[S.selCli];const A=S.access[C.n]||(S.access[C.n]={groups:[],servers:[],cams:[]});const groups=[...new Set(S.cams.map(c=>c.g))];const cq=S.acq.toLowerCase();
+ const assigned=S.cams.filter(c=>A.groups.includes(c.g)||A.servers.includes(c.vms)||A.cams.includes(c.id)).length;
+ return head('Acceso por cliente','Qué cámaras puede ver cada cliente. Después, su supervisor las reparte en Usuarios → Cámaras del equipo.')+
+ `<div class="grid gs"><div class="card"><h2>${T('Clientes')}</h2><input class="inp" data-q="acl" placeholder="${T('Buscar cliente')}" value="${esc(S.aclq)}" style="width:100%;margin:8px 0 10px" aria-label="${T('Buscar')}"><div class="list">${S.clients.map((c,k)=>[c,k]).filter(([c])=>!q||c.n.toLowerCase().includes(q)).map(([c,k])=>{const a=S.access[c.n]||{groups:[],servers:[],cams:[]};const n=S.cams.filter(x=>a.groups.includes(x.g)||a.servers.includes(x.vms)||a.cams.includes(x.id)).length;return `<button class="li${k==S.selCli?' on':''}" data-act="selCli" data-id="${k}"><span class="av" style="width:34px;height:34px">${esc(c.n.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span style="flex:1">${esc(c.n)}<small>${n?PL(n,'cámara','cámaras'):T('Sin cámaras asignadas')}</small></span></button>`}).join('')}</div></div>
+ <div class="card"><div class="row" style="flex-wrap:wrap"><div style="flex:1"><h2>${esc(C.n)}</h2><p class="sub" style="margin:0">${assigned?T('{n} cámaras asignadas',{n:assigned}):T('Sin cámaras asignadas')}</p></div></div>
+ ${sec('Grupos de cámaras')}<div class="chips">${groups.map(g=>`<button class="tg${A.groups.includes(g)?' on':''}" data-act="agroup" data-id="${esc(g)}" aria-pressed="${A.groups.includes(g)}">${esc(T(g))} · ${PL(S.cams.filter(c=>c.g==g).length,'cámara','cámaras')}</button>`).join('')}</div>
+ ${sec('Por servidor VMS')}<input class="inp" data-q="acam" placeholder="${T('Buscar cámara')}" value="${esc(S.acq)}" style="width:100%;margin-bottom:8px" aria-label="${T('Buscar cámara')}">
+ <div class="grid g2" style="gap:14px">${[...S.vms.map(v=>v.n),''].map(sv=>{const cs=S.cams.filter(c=>(c.vms||'')==sv);if(!cs.length)return '';const whole=sv&&A.servers.includes(sv);return `<div class="srvbox"><div class="row" style="justify-content:space-between"><b style="font-weight:600">${esc(sv||T('Sin VMS (URL manual)'))}</b>${sv?`<label class="chk" style="padding:0;font-size:14px"><input type="checkbox" data-act="awhole" data-id="${esc(sv)}" ${whole?'checked':''}>${T('Servidor completo')}</label>`:''}</div>${cs.filter(c=>!cq||c.n.toLowerCase().includes(cq)).map(c=>{const viaG=A.groups.includes(c.g);return `<label class="chk"><input type="checkbox" data-act="acamx" data-id="${c.id}" ${whole||viaG||A.cams.includes(c.id)?'checked':''}${whole||viaG?' disabled':''}><span>${esc(c.n)}<small style="display:block;color:var(--mute)">${esc(T(c.g))}${viaG?' · '+T('por grupo'):''}</small></span></label>`}).join('')}</div>`}).join('')}</div>
+ <div class="row" style="justify-content:flex-end;margin-top:14px">${B('Guardar','accSave','','pri')}</div></div></div>`},
+
+reciclaje(){const r=S.rec;const F2=(k,l)=>`<div class="set"><div class="t">${T(l)}<small>${+r[k]?T('Se conserva {n} días',{n:r[k]}):T('Apagado (0 días)')}</small></div><input class="inp" style="width:110px;text-align:right" inputmode="numeric" data-rec="${k}" value="${r[k]}" aria-label="${T(l)}"><span style="color:var(--mute);width:34px">${T('días')}</span></div>`;
+ return head('Recycling','Cuántos días se conserva cada tipo de dato y a qué hora corre el ciclo diario. Un 0 apaga ese destino.',B('Reciclar ahora','runRecy','ref','dk')+B('Guardar','recSave','','pri'))+
+ `<div class="grid g2"><div class="card"><h2>${T('Retención (días)')}</h2><p class="sub">${T('Días que se conserva antes de reciclar')}</p>${F2('dm','Metadatos de detección')}${F2('lm','Metadatos LPR')}${F2('di','Imágenes de detección')}${F2('li','Imágenes LPR')}</div>
+ <div class="grid" style="align-content:start"><div class="card"><h2>${T('Cuándo corre')}</h2><p class="sub">${T('Ciclo diario')}</p><div class="form">${F('Hora',I(r.time,'type="time" data-rec="time"'))}${F('Zona horaria',S_(['America/Mexico_City','America/Tijuana','America/Monterrey','America/Cancun','UTC'].map(x=>[x,x]),r.tz,'data-rec="tz"'))}</div></div>
+ <div class="card"><h2>${T('Destinos y última ejecución')}</h2><p class="sub">${T('Solo lectura')}</p><div class="set"><div class="t">${T('Imágenes de detección: bucket / prefijo')}<small>imgs / —</small></div></div><div class="set"><div class="t">${T('Imágenes LPR: bucket / prefijo')}<small>lpr / —</small></div></div><div class="set"><div class="t">${T('Última ejecución')}<small>${r.last}</small></div><div class="t">${T('Disparador')}<small>${T(r.trig)}</small></div><div class="t">${T('Actualizado')}<small>${r.upd}</small></div></div></div></div></div>`},
+
+licencia(){return head('Licencia','Estado de la licencia del servidor y carga del archivo de licencia o paquete de actualización.')+
+ `<div class="grid g2"><div class="lic"><div class="row">${ic('lic')}<b style="font-size:20px;font-weight:600">${T('Licencia desactivada')}</b><span class="tag" style="margin-left:auto;background:#fff;color:#111">Licensing off</span></div><p style="margin:0;opacity:.92">${T('El servidor no aplica licencia: todas las funciones están disponibles.')}</p><details class="techw"><summary>${T('Detalles técnicos')}</summary><code>mode=off · enforcement=none · server_id=A3F9-1C77 · checked=11/12/2026 02:00</code></details></div>
+ <div class="card"><h2>${T('Cargar licencia')}</h2><p class="sub">${T('Archivo .lic o paquete .licpack de Seguritech. Se valida antes de usarse; cargar el mismo paquete dos veces no tiene efecto.')}</p><label class="drop">${ic('up')}<b id="licName">${T('Elige el archivo de licencia o paquete de actualización')}</b><small>.lic · .licpack</small><input type="file" id="licf" accept=".lic,.licpack" hidden></label><div class="row" style="justify-content:flex-end;margin-top:12px">${B('Cargar licencia','licLoad','up','pri')}</div></div></div>
+ <details class="card more"><summary><b>${T('Con una licencia activa (por confirmar)')}</b><small>${T('El demo tiene la licencia apagada; esto es lo que podría mostrarse con una licencia activa.')}</small></summary>${V.licPreview()}</details>`},
+licPreview(){const u=[['Canales de video',212,256],['Canales LPR',38,48],['Usuarios',S.users.length+57,100],['Servidores',S.srvs.length,8],['Clientes',S.clients.length,10]];
+ return  `<div class="grid g2"><div class="lic"><div class="row">${ic('crown')}<b style="font-size:20px;font-weight:600">Saimon Vision Enterprise</b><span class="tag" style="margin-left:auto;background:#fff;color:#111">PRO</span></div><div><small style="opacity:.85">${T('Clave de licencia')}</small><div class="row" style="gap:8px"><code>SV-ENT-7Q4M-••••-••••-K29X</code><button class="ib" style="width:36px;height:36px;background:rgba(255,255,255,.25);border:0;color:#fff;box-shadow:none" data-act="copyKey" aria-label="${T('Copiar')}">${ic('copy')}</button></div></div><div class="row" style="gap:28px;flex-wrap:wrap"><div><small style="opacity:.85">${T('Vigencia')}</small><div style="font-size:22px;font-weight:600">31/12/2027</div></div><div><small style="opacity:.85">${T('Soporte')}</small><div style="font-size:22px;font-weight:600">${T('24/7 Premium')}</div></div><div><small style="opacity:.85">${T('ID de equipo')}</small><div style="font-size:22px;font-weight:600">A3F9-1C77</div></div></div></div>
+ <div class="card"><h2>${T('Consumo')}</h2><p class="sub">${T('Uso contra lo contratado')}</p><div class="grid" style="gap:12px">${u.map(([n,a,b])=>{const p=Math.round(a/b*100);return `<div><div class="row" style="justify-content:space-between;font-size:14px"><span>${T(n)}</span><span class="n">${T('{a} de {b}',{a,b})}</span></div><div class="bar" style="margin-top:4px"><i style="width:${p}%;${p>=85?'background:var(--amb)':''}"></i></div></div>`}).join('')}</div></div></div>
+ <div class="card"><h2>${T('Módulos')}</h2><p class="sub">${T('Incluidos en la licencia actual')}</p><div class="grid g3">${[['Videovigilancia (VMS)',1],['Lectura de placas LPR',1],['Alertas por proveedor',1],['Analítica IA',1],['Videomuro unificado',1],['Reconocimiento facial',0],['App móvil',1],['API e integraciones',1],['Conteo y aforo',0]].map(([n,on])=>`<div class="row" style="padding:10px 12px;border-radius:14px;background:var(--soft)"><span style="flex:1">${T(n)}</span>${on?`<span class="tag g">${T('Incluido')}</span>`:`<span class="tag">${T('No contratado')}</span>`}</div>`).join('')}</div></div>
+ <div class="grid g2"><div class="card"><h2>${T('Activación')}</h2><p class="sub">${T('Cómo se valida la licencia con Seguritech')}</p><div class="seg" style="margin-bottom:12px"><button class="on">${T('En línea')}</button><button>${T('Sin conexión')}</button></div>${R('Renovación automática','Valida la licencia cada 24 h',true,'lren')}${R('Avisar antes del vencimiento','60 días antes, por correo',true,'lnot')}<div style="margin-top:12px"><button class="btn sm">${ic('down')}${T('Generar archivo de solicitud')}</button></div></div>
+ <div class="card"><h2>${T('Historial')}</h2><p class="sub">${T('Cambios de licencia')}</p><div class="scroll"><table><thead><tr><th>${T('Fecha')}</th><th>${T('Movimiento')}</th></tr></thead><tbody>${[['02/12/2026','Ampliación a 256 canales de video'],['15/06/2026','Módulo de alertas por proveedor'],['01/01/2026','Renovación Enterprise 2 años']].map(h=>`<tr><td class="n" style="text-align:left">${h[0]}</td><td>${T(h[1])}</td></tr>`).join('')}</tbody></table></div></div></div>`},
+
+dashboard(){const D=S.dash;const st=[['Funcionando',162,'var(--grn)'],['Con falla',9,'var(--red)'],['Sin señal',5,'var(--amb)']];const tot=st.reduce((a,x)=>a+x[1],0);
+ return head('Inicio','Resumen de la operación para el administrador · corte {t}',B('Ir a reportes','goRep','chart'),{t:D.cut})+
+ `<div class="kpis dk5">${[['176','Cámaras enlazadas','en {n} servidores VMS',{n:S.vms.length},'b'],['162','Funcionando','92% de las enlazadas',null,''],['128','En uso','con analítica activa',null,''],['14','Con falla','9 caídas · 5 sin señal',null,'y'],['312','Alertas en 24 h','18 críticas',null,'']].map(k=>`<div class="kpi ${k[4]}"><b>${k[0]}</b><span>${T(k[1])}</span><small class="ks">${T(k[2],k[3]||undefined)}</small></div>`).join('')}</div>
+ <div class="grid gr"><div class="card chartc"><div class="row" style="flex-wrap:wrap;gap:10px;margin-bottom:6px"><div style="flex:1 1 220px"><h2>${T('Conteos por hora')}</h2><p class="sub" style="margin:0">${T(D.range=='24h'?'Últimas 24 horas, todas las cámaras':D.range=='7d'?'Últimos 7 días, total por día':'Últimos 30 días, total por día')}</p></div><div class="seg">${[['24h','24 h'],['7d','7 días'],['30d','30 días']].map(r=>`<button class="${D.range==r[0]?'on':''}" data-act="drange" data-id="${r[0]}">${T(r[1])}</button>`).join('')}</div></div>
+ <div class="chips" style="margin:8px 0 4px">${SER.map(s=>`<button class="tg lg${D.off.includes(s[0])?'':' on2'}" data-act="dser" data-id="${s[0]}" aria-pressed="${!D.off.includes(s[0])}"><i class="sw2" style="background:${s[1]}"></i>${T(s[2])} <b>${fmt(series(s[0]).reduce((a,b)=>a+b,0))}</b></button>`).join('')}</div>
+ <div class="fig" id="dchart"><svg aria-label="${T('Conteos por hora')}" role="img"></svg><div class="tip" id="dtip"></div></div></div>
+ <div class="grid" style="align-content:start"><div class="card"><h2>${T('Estado de cámaras')}</h2><p class="sub">${T('{n} cámaras enlazadas',{n:tot})}</p><div class="stk">${st.map(x=>`<i style="width:${x[1]/tot*100}%;background:${x[2]}" title="${T(x[0])}: ${x[1]}"></i>`).join('')}</div><div class="list" style="margin-top:12px">${st.map(x=>`<div class="row" style="justify-content:space-between;font-size:14px"><span class="row" style="gap:8px"><i class="d" style="color:${x[2]}"></i>${T(x[0])}</span><b class="n">${x[1]} <small style="color:var(--mute);font-weight:400">${Math.round(x[1]/tot*100)}%</small></b></div>`).join('')}</div><div class="set" style="margin-top:8px"><div class="t">${T('Disponibilidad del mes')}<small>${T('Meta del SLA: 95%')}</small></div><b style="font-size:22px">96.4%</b></div></div>
+ <div class="card"><h2>${T('Configuración pendiente')}</h2><p class="sub">${T('Lo que falta para que todo corra')}</p>${[['zonas','Cámaras sin zonas','zone',S.cams.filter(c=>!(S.zones[c.id]||[]).length).length],['analitica','Cámaras sin perfil de analítica','cpu',S.cams.filter(c=>!c.prof).length],['camaras','Cámaras sin ubicación','pin',S.cams.filter(c=>!c.lat).length],['servers','Servidores VMS con error','srv',S.vms.filter(v=>v.conn!='ok').length]].map(p=>`<a class="pend" href="#${p[0]}">${ic(p[2])}<span style="flex:1">${T(p[1])}</span><b>${p[3]}</b>${ic('chev')}</a>`).join('')}</div></div></div>
+ <div class="grid g3"><div class="card"><div class="row" style="justify-content:space-between"><h2>${T('Alertas recientes')}</h2><a class="lnk" href="#alertas">${T('Ver todas')}</a></div><div class="tl" style="margin-top:12px">${[['r','Placa en lista negra JKL-482-A','Saimon Analytics · CAM-001 · hace 4 min'],['a','Intrusión de zona','Hikvision · CAM-043 · hace 12 min'],['r','Pérdida de video','Dahua · CAM-031 · hace 26 min'],['bl','Cruce de línea','Hikvision · CAM-003 · hace 41 min']].map(([c,t,s])=>`<div><span class="tag ${c}" style="padding:2px 6px;height:24px"><i class="d"></i></span><span>${T(t)}<small>${T(s)}</small></span></div>`).join('')}</div></div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h2>${T('Servidores VMS')}</h2><a class="lnk" href="#servers">${T('Administrar')}</a></div><div class="list" style="margin-top:12px">${S.vms.map(v=>`<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(v.n)}<small style="display:block;color:var(--mute)">${v.prov} · ${PL(S.cams.filter(c=>c.vms==v.n).length,'cámara','cámaras')}</small></span>${!v.on?`<span class="tag">${T('Inactivo')}</span>`:v.conn=='ok'?`<span class="tag g"><i class="d"></i>${T('Conectado')}</span>`:`<span class="tag r"><i class="d"></i>${T('Error de conexión')}</span>`}</div>`).join('')}</div></div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h2>${T('Cámaras con más actividad')}</h2><a class="lnk" href="#camaras">${T('Ver cámaras')}</a></div><div class="list" style="margin-top:12px">${[...S.cams].sort((a,b)=>b.act-a.act).slice(0,5).map((c,i,a)=>`<div style="padding:6px 0"><div class="row" style="justify-content:space-between;font-size:14px"><span>${esc(c.n)}</span><b class="n">${fmt(c.act)}</b></div><div class="bar" style="margin-top:4px"><i style="width:${c.act/a[0].act*100}%"></i></div></div>`).join('')}</div></div></div>
+ <p class="note" style="text-align:left">${T('Datos de ejemplo. La serie por hora depende de un servicio de series de tiempo que la plataforma aún no expone.')}</p>`},
+reportes(){const R=REPS[S.rep.sel];const pg=Math.min(S.rep.page,R.pages-1);
+ return head('Reportes','Reportes imprimibles en tamaño carta. Cada uno lleva fecha y hora de corte porque los totales cambian en vivo.')+
+ `<div class="grid gs"><div class="card" style="align-self:start">${['Operación','Supervisión técnica'].map(g=>`<div class="sec">${T(g)}</div><div class="list">${REPS.map((r,i)=>[r,i]).filter(([r])=>r.g==g).map(([r,i])=>`<button class="li${i==S.rep.sel?' on':''}" data-act="rsel" data-id="${i}"><span style="flex:1"><span>${T(r.n)}</span><small>${T(r.need)}</small><span class="row" style="gap:4px;margin-top:6px;flex-wrap:wrap"><span class="tag ${r.p==1?'bl':''}">${T('Prioridad {n}',{n:r.p})}</span><span class="tag">${T(r.fq)}</span></span></span></button>`).join('')}</div>`).join('')}</div>
+ <div class="grid" style="align-content:start"><div class="card"><div class="row" style="flex-wrap:wrap;gap:10px"><div style="flex:1 1 260px"><h2>${T(R.n)}</h2><p class="sub" style="margin:0">${T('Para')}: ${T(R.to)} · ${T(R.fq)}</p></div><div class="row" style="gap:8px;flex-wrap:wrap">${B('Actualizar vista previa','rgen','ref')}${B('Imprimir o guardar PDF','rprint','down','pri')}</div></div><div style="margin-top:14px">${repParams(R)}</div></div>
+ <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px"><b style="font-weight:600">${T('Vista previa')} <small style="color:var(--mute);font-weight:400">· ${T('corte {t}',{t:S.rep.prm.cut})}</small></b>${R.pages>1?`<div class="seg">${Array.from({length:R.pages},(_,i)=>`<button class="${i==pg?'on':''}" data-act="rpage" data-id="${i}">${T('Página {n}',{n:i+1})}</button>`).join('')}</div>`:''}</div><div class="paperw" id="paperw"><div class="paper">${page(R,pg,REPPAGES[R.id][pg](S.rep.prm),pg==R.pages-1)}</div></div></div>
+ <div class="card"><h2>${T('Reportes generados')}</h2><p class="sub">${T('Historial reciente')}</p><div class="scroll"><table class="stack"><thead><tr><th>${T('Reporte')}</th><th>${T('Parámetros')}</th><th>${T('Generado por')}</th><th>${T('Fecha de corte')}</th></tr></thead><tbody>${S.rep.hist.map(h=>`<tr><td>${T(REPS[h[0]].n)}</td><td>${esc(h[1])}</td><td>${esc(h[2])}</td><td class="n" style="text-align:left">${esc(h[3])}</td></tr>`).join('')}</tbody></table></div></div></div></div>`},
+alertas(){const P=S.provs.find(p=>p.id==S.selProv);
+ return head('Alertas','Activa o apaga los alertamientos de cada proveedor y define por qué canal llegan.',B('Apagar todo','provAll','','', '0')+B('Encender todo','provAll','','pri','1'))+
+ `<div class="ai"><b>${ic('spark')}${T('Resumen IA')}</b><span class="sepv"></span><p>${T('3 alertas críticas en la última hora; Hanwha Vision lleva 1 h sin conexión y concentra los eventos de intrusión pendientes.')}</p><button class="btn dk sm" data-go="servers">${T('Revisar conexión')}</button></div>
+ <div class="kpis prov">${S.provs.map(p=>`<div class="kpi${p.id==S.selProv?' b':''}" role="button" tabindex="0" data-act="selProv" data-id="${p.id}" style="cursor:pointer"><div class="row" style="justify-content:space-between"><span>${esc(p.n)}</span>${sw(p.on,'provOn',p.id,p.n)}</div><b>${p.on?p.ev:0}</b><span>${T(p.on?(p.ok?'eventos en 24 h':'sin conexión'):'apagado')}</span></div>`).join('')}</div>
+ <div class="grid gr"><div class="card"><div class="row" style="flex-wrap:wrap;margin-bottom:6px"><div style="flex:1"><h2>${esc(P.n)}</h2><p class="sub" style="margin:0">${P.ok?`<span class="tag g"><i class="d"></i>${T('Conectado')}</span>`:`<span class="tag r"><i class="d"></i>${T('Sin conexión · reintentando')}</span>`} · ${T('{a} de {b} alertas activas',{a:P.types.filter(t=>t[2]).length,b:P.types.length})}</p></div><span class="row" style="gap:8px;font-size:14px">${T('Proveedor')} ${sw(P.on,'provOn',P.id,T('Proveedor activo'))}</span></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>${T('Tipo de alerta')}</th><th>${T('Severidad')}</th><th>${T('Enfriamiento')}</th><th>${T('Activa')}</th></tr></thead><tbody>${P.types.map((t,k)=>`<tr style="${P.on?'':'opacity:.5'}"><td>${esc(T(t[0]))}</td><td>${sevTag(t[1])}</td><td><select class="inp sm" aria-label="${T('Enfriamiento')}">${opt(['Sin espera','1 min','5 min','15 min'],'1 min')}</select></td><td>${sw(t[2],'typeOn',k,T(t[0]))}</td></tr>`).join('')}</tbody></table></div>
+ <h2 style="margin-top:18px">${T('Canales de notificación')}</h2><p class="sub">${T('Dónde se entregan las alertas de este proveedor')}</p><div class="grid g2" style="gap:0 24px">${Object.entries(S.chan).map(([c,on])=>`<div class="set"><div class="t">${T(c)}<small>${T({Plataforma:'Consola de monitoreo y sonido',Correo:'Supervisores de turno',Push:'App móvil Saimon',Webhook:'https://c5.local/api/alertas'}[c])}</small></div>${sw(on,'chan',c,T(c))}</div>`).join('')}</div>
+ <div class="form" style="margin-top:8px">${F('Horario de alertamiento',S_(['Siempre','Solo nocturno 20:00–06:00','Por calendario'],'Siempre'))}${F('Severidad mínima para sonido',S_(['Alta','Crítica','Media'],'Alta'))}</div></div>
+ <div class="card" style="align-self:start"><h2>${T('Actividad reciente')}</h2><p class="sub">${T('Últimos alertamientos recibidos')}</p><div class="tl">${[['r','Placa en lista negra JKL-482-A','Saimon Analytics · CAM-001 · hace 4 min'],['a','Intrusión de zona','Hikvision · CAM-043 · hace 12 min'],['r','Pérdida de video','Dahua · CAM-031 · hace 26 min'],['bl','Cruce de línea','Hikvision · CAM-003 · hace 41 min'],['a','Proveedor sin conexión','Hanwha Vision · hace 1 h']].map(([c,t,s])=>`<div><span class="tag ${c}" style="padding:2px 6px;height:24px"><i class="d"></i></span><span>${T(t)}<small>${T(s)}</small></span></div>`).join('')}</div></div></div>`}
+};
+const PH={monitoreo:['Monitoreo','Videomuro unificado y vista en vivo de las cámaras.'],busqueda:['Búsqueda','Búsqueda de grabaciones, eventos y lecturas de placas.']};
+for(const k in PH)V[k]=()=>head(PH[k][0],PH[k][1])+`<div class="card empty">${T('Este módulo queda fuera de la maqueta de administración y ajustes.')}<div class="row" style="justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn" data-go="lpr">${T('Listas LPR')}</button><button class="btn" data-go="camaras">${T('Cámaras')}</button><button class="btn pri" data-go="alertas">${T('Alertas')}</button></div></div>`;
+
+const ROUTES=[
+ {id:'dashboard',t:'Dashboard',i:'home'},
+ {g:'Usuarios y accesos',k:'ua',items:[{id:'usuarios',t:'Usuarios',i:'users'},{id:'acceso',t:'Acceso por cliente',i:'key'}]},
+ {g:'Cámaras y video',k:'cv',items:[{id:'camaras',t:'Cámaras',i:'cam'},{id:'zonas',t:'Zonas y líneas',i:'zone'},{id:'analitica',t:'Analítica por cámara',i:'cpu'},{id:'layouts',t:'Layouts',i:'grid'},{id:'pruebas',t:'Pruebas de video',i:'play'}]},
+ {g:'LPR y alertas',k:'la',items:[{id:'lpr',t:'Listas LPR',i:'lpr'},{id:'alertas',t:'Alertas',i:'bell',nw:1}]},
+ {g:'Infraestructura',k:'in',items:[{id:'servers',t:'Servidores VMS',i:'srv'},{id:'modelos',t:'Modelos',i:'spark'},{id:'reciclaje',t:'Recycling',i:'rec'}]},
+ {g:'Licencia',k:'li',items:[{id:'licencia',t:'Licencia',i:'lic'}]},
+ {sep:1},{id:'reportes',t:'Reportes',i:'chart'}];
+const OPEN=store.get('groups',{});
+const navA=r=>r.lock?`<a class="lock" role="link" aria-disabled="true" tabindex="0" data-act="locked" title="${T(r.t)} · ${T('Bloqueado')}">${ic(r.i)}<span class="lbl">${T(r.t)}</span><svg class="i lk"><use href="#i-lock"/></svg></a>`:`<a href="#${r.id}" class="${r.id==route?'on':''}" title="${T(r.t)}"${r.id==route?' aria-current="page"':''}>${ic(r.i)}<span class="lbl">${T(r.t)}</span>${r.nw?`<span class="new">${T('Nuevo')}</span>`:''}</a>`;
+const navHTML=()=>ROUTES.map(r=>{if(r.sep)return '<div class="sep"></div>';if(!r.g)return navA(r);const cur=r.items.some(x=>x.id==route);const open=cur||OPEN[r.k]!==false;
+ return `<div class="ng${open?' open':''}"><button class="grp gbtn" data-grp="${r.k}" aria-expanded="${open}"${cur?' aria-disabled="true"':''}><span class="lbl">${T(r.g)}</span>${ic('chev')}</button><div class="gitems">${r.items.map(navA).join('')}</div></div>`}).join('');
+/* ---------- shell ---------- */
+let route='dashboard',timer=null,clk=null,col=store.get('col',false);
+const app=$('#app');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2200)};
+const modal=html=>{$('#mbody').innerHTML=html;$('#modal').classList.add('open');$('#mbody').querySelector('input,select,button')?.focus()};
+const closeModal=()=>$('#modal').classList.remove('open');
+function shell(){
+ document.documentElement.lang=lang;document.title=T('Saimon Vision · Administración');
+ app.classList.toggle('col',col);
+ $('#colbtn').setAttribute('aria-label',T(col?'Expandir menú':'Contraer menú'));$('#colbtn').title=T(col?'Expandir menú':'Contraer menú');
+ $('#nav').innerHTML=navHTML();
+ $('#meLic').textContent=T('Licencia Enterprise');
+ const dark=document.documentElement.dataset.theme=='dark';
+ $('#top').innerHTML=`<button class="ib menu" data-act="mob" aria-label="${T('Abrir menú')}">${ic('menu')}</button>
+ <div class="tools"><div class="lang" role="group" aria-label="${T('Idioma')}"><button class="${lang=='es'?'on':''}" data-act="lang" data-id="es">ES</button><button class="${lang=='en'?'on':''}" data-act="lang" data-id="en">EN</button></div>
+ <button class="ib" data-go="alertas" aria-label="${T('Alertas')}">${ic('bell')}<span class="dot"></span></button>
+ <button class="ib" aria-label="${T('Mensajes')}">${ic('mail')}</button>
+ <button class="acct" id="acct" aria-haspopup="true" aria-expanded="false"><span class="av">AD</span><span class="who" style="text-align:left"><span style="display:block">Admin Demo</span><small>${T('Administrador')}</small></span>${ic('chev')}</button>
+ <div class="dd" id="dd"><div class="hd"><span class="av" style="width:44px;height:44px">AD</span><div><b style="font-weight:600">Admin Demo</b><small>admin@saimon.demo</small></div></div>
+ <div class="up">${ic('crown')}${T('Licencia Enterprise')}<span>PRO</span></div>
+ <div class="blk"><button data-act="editMe">${ic('user')}${T('Mi perfil')}</button><button data-go="alertas">${ic('plug')}${T('Integraciones')}</button><button data-go="camaras">${ic('gear')}${T('Ajustes')}</button></div>
+ <div class="blk"><button>${ic('help')}${T('Centro de ayuda')}</button></div>
+ <div class="blk"><div class="set" style="padding:8px 10px">${ic('sun')}<span class="t">${T('Modo oscuro')}</span>${sw(dark,'dark','',T('Modo oscuro'))}</div><div class="set" style="padding:8px 10px">${ic('globe')}<span class="t">${T('Idioma')}</span><select class="inp sm" data-act="langSel" aria-label="${T('Idioma')}">${opt([['es','Español'],['en','English']],lang)}</select></div></div>
+ <button class="out">${ic('out')}${T('Cerrar sesión')}</button></div></div>`;
+ $('#foot').innerHTML=`${T('Maqueta con datos de ejemplo.')} <details><summary>${T('Créditos de fotografías')}</summary><ul>${Object.values(IMG).map(i=>`<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(i[1].replace(/ /g,'_'))}" target="_blank" rel="noopener">${esc(i[1])}</a> · Wikimedia Commons · ${i[2]}</li>`).join('')}</ul></details>`;
+}
+function render(){
+ shell();
+ $('#view').innerHTML=V[route]();
+ 
+ if(DR)drawDrawer();
+ $('#print').innerHTML=route=='reportes'?repPrint():'';
+ postRender();
+}
+function postRender(){if(route=='dashboard')drawChart();const w=$('#paperw');if(w){const k=w.clientWidth/816;w.style.height=(1056*k)+'px';w.firstElementChild.style.transform=`scale(${k})`}}
+const repPrint=()=>{const R=REPS[S.rep.sel];return Array.from({length:R.pages},(_,i)=>`<div class="paper">${page(R,i,REPPAGES[R.id][i](S.rep.prm),i==R.pages-1)}</div>`).join('')};
+const viewRO=new ResizeObserver(()=>postRender());viewRO.observe($('#view'));
+function go(){const h=location.hash.slice(1);route=V[h]&&!PH[h]?h:'dashboard';app.classList.remove('mob');closeDrawer();closeModal();render();scrollTo(0,0)}
+addEventListener('hashchange',go);
+$('#colbtn').addEventListener('click',()=>{col=!col;store.set('col',col);shell()});
+$('#mobScrim').addEventListener('click',()=>app.classList.remove('mob'));
+$('#scrim').addEventListener('click',closeDrawer);
+
+document.addEventListener('click',e=>{
+ const gb=e.target.closest('[data-grp]');if(gb){if(col){col=false;store.set('col',col);shell();return}const k=gb.dataset.grp,ng=gb.parentElement,o=!ng.classList.contains('open');ng.classList.toggle('open',o);gb.setAttribute('aria-expanded',o);OPEN[k]=o;store.set('groups',OPEN);return}
+ const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;$('#dd')?.classList.remove('open');return}
+ const ac=e.target.closest('#acct');if(ac){const d=$('#dd');d.classList.toggle('open');ac.setAttribute('aria-expanded',d.classList.contains('open'));return}
+ if(!e.target.closest('#dd'))$('#dd')?.classList.remove('open');
+ if(e.target.id=='modal'||e.target.closest('[data-close]')){closeModal();return}
+ const zs=e.target.closest('#zsvg');if(zs&&S.zmode){const r=zs.getBoundingClientRect();const p=[+((e.clientX-r.left)/r.width).toFixed(3),+((e.clientY-r.top)/r.height).toFixed(3)];const d=S.zdraft;
+  if(S.zmode!='Línea de conteo'&&d.length>=3&&Math.hypot((p[0]-d[0][0])*16,(p[1]-d[0][1])*9)<.35){zClose();return}
+  d.push(p);if(S.zmode=='Línea de conteo'&&d.length==2){zClose();return}render();return}
+ const b=e.target.closest('[data-act]');if(!b||b.tagName=='SELECT'||b.type=='range'||b.type=='checkbox'||b.disabled)return;
+ const a=b.dataset.act,id=b.dataset.id;
+ if(b.classList.contains('sw')){e.stopPropagation();const on=b.getAttribute('aria-checked')!='true';b.setAttribute('aria-checked',on);
+  if(a=='dark'){document.documentElement.dataset.theme=on?'dark':'light';store.set('theme',on?'dark':'light');return}
+  if(a=='listOn'){S.lists.find(l=>l.id==id).on=on;render()}
+  if(a=='uon'){S.users[id].on=on;render()}
+  if(a=='con'){const c=camById(id);c.on=on;render();toast(T(on?'Cámara encendida':'Cámara apagada'));return}
+  if(a=='von'){S.vms[id].on=on;render();toast(T(on?'Servidor activado':'Servidor desactivado'));return}
+  if(a=='mon'){const [g,m]=id.split('|');S.MODELS[g][1][m][4]=on;S.mpend++;render();toast(T('Cambio pendiente de aplicar'));return}
+  if(a=='provOn'){const p=S.provs.find(p=>p.id==id);p.on=on;render();toast(T(on?'Alertas de {p} encendidas':'Alertas de {p} apagadas',{p:p.n}));return}
+  if(a=='typeOn')S.provs.find(p=>p.id==S.selProv).types[id][2]=on;
+  if(a=='chan')S.chan[id]=on;
+  toast(T(on?'Activado':'Desactivado'));return}
+ const newCam=()=>({n:'',id:'CAM-'+String(100+S.cams.length).padStart(3,'0'),vms:'',type:'video',on:true,st:'on',g:'Accesos viales',img:'cruce',site:'',zone:'',addr:'',lat:'',lon:'',place:'sin definir',mount:'sin definir',brand:'',m:'',inst:'',tags:'',notes:'',ips:'Automático',act:0,prof:''});
+ const A={
+  lang:()=>{lang=id;store.set('lang',lang)},mob:()=>{app.classList.add('mob');return 1},
+  closeDr:()=>{closeDrawer();return 1},drTab:()=>{DR.tab=id;drawDrawer();return 1},
+  drSave:()=>{if(DR.save()!==false)closeDrawer()},drDel:()=>{closeDrawer();toast(T('Eliminado'))},
+  camType:()=>{DR.c.type=id;drawDrawer();return 1},camMode:()=>{DR.mode=id;drawDrawer();return 1},probe:()=>{toast(T('Conexión correcta · 38 ms'));return 1},
+  selList:()=>{S.selList=id;S.q=''},delPlate:()=>{const L=S.lists.find(l=>l.id==S.selList);L.plates=L.plates.filter(p=>p.p!=id);toast(T('Placa eliminada'))},
+  /* usuarios */
+  utab:()=>{S.utab=id},addUser:()=>{S.addUser=!S.addUser},editUser:()=>{userDrawer(S.users[id]);return 1},editMe:()=>{$('#dd').classList.remove('open');userDrawer(S.users[0]);return 1},
+  delUser:()=>{const u=S.users[id];modal(`<h2>${T('¿Eliminar a {u}?',{u:esc(u.u)})}</h2><p class="sub">${T('El usuario ya no podrá iniciar sesión.')}</p><div class="row" style="justify-content:flex-end"><button class="btn" data-close>${T('Cancelar')}</button><button class="btn pri" data-close data-act="delUserOk" data-id="${id}">${T('Eliminar')}</button></div>`);return 1},
+  delUserOk:()=>{S.users.splice(+id,1);toast(T('Usuario eliminado'))},
+  selProf:()=>{S.selProf=+id;S.pq=''},psec:()=>{const P=S.profiles[S.selProf];P.secs=P.secs||[];P.secs=P.secs.includes(id)?P.secs.filter(x=>x!=id):[...P.secs,id]},
+  profSave:()=>{const P=S.profiles[S.selProf];const n=$('[data-f=pn]')?.value.trim();if(n&&n!=T(P.n)){S.users.forEach(u=>u.prof=u.prof.map(x=>x==P.n?n:x));P.n=n}P.mu=!!$('[data-pmu]')?.checked;if(!P.all){P.groups=[...document.querySelectorAll('[data-pg]')].filter(x=>x.checked).map(x=>x.dataset.pg);P.cams=[...document.querySelectorAll('[data-pc]')].filter(x=>x.checked).map(x=>x.dataset.pc)}toast(T('Perfil guardado'))},
+  newProf:()=>{modal(`<h2>${T('Nuevo perfil')}</h2><p class="sub">${T('Nace con Eventos y sin cámaras.')}</p><form id="fprof" class="grid" style="gap:12px">${F('Nombre del perfil','<input id="pfn" required>')}<div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-close>${T('Cancelar')}</button><button class="btn pri">${T('Crear perfil')}</button></div></form>`);return 1},
+  teamSave:()=>{document.querySelectorAll('[data-team]').forEach(x=>{const [u,c]=x.dataset.team.split('|');const L=S.team[u]||(S.team[u]=[]);if(x.checked&&!L.includes(c))L.push(c);if(!x.checked&&L.includes(c))L.splice(L.indexOf(c),1)});toast(T('Cámaras del equipo guardadas'));return 1},
+  /* cámaras */
+  cfil:()=>S.cfil=id,cgrp:()=>S.cgrp=id,editCam:()=>{camDrawer(camById(id),false);return 1},newCam:()=>{camDrawer(newCam(),true);return 1},
+  goCam:()=>{const [r,c]=id.split('|');if(r=='zonas'){S.zcam=c;S.zmode=null;S.zdraft=[]}else{S.acam=c;S.atab='cams'}location.hash=r;return 1},
+  live:()=>{toast(T('Abriendo vista en vivo de {c}',{c:id}));return 1},locate:()=>{toast(T('Escribe una dirección para ubicar cámaras en el mapa'));return 1},
+  /* zonas */
+  zcam:()=>{if(S.zpend&&!confirmLeave())return 1;S.zcam=id;S.zmode=null;S.zdraft=[];S.zsel=null;S.zpend=0;S.zundo=[]},
+  zmode:()=>{S.zmode=S.zmode==id?null:id;S.zdraft=[];S.zredraw=null},zfree:()=>{S.zmode=S.zmode||'Área a vigilar';S.zdraft=[];toast(T('Dibujo a mano: haz clic siguiendo el contorno'))},
+  zclose:()=>{zClose();return 1},zcancel:()=>{S.zmode=null;S.zdraft=[];S.zredraw=null},
+  zsel:()=>{S.zsel=S.zsel===+id?null:+id},zadd:()=>{S.zmode=S.zmode||'Calzada';S.zdraft=[];S.zsel=null},
+  zdel:()=>{const Z=S.zones[S.zcam];S.zundo.push({op:'del',i:+id,z:Z[+id]});Z.splice(+id,1);S.zsel=null;S.zpend++},
+  zredraw:()=>{const z=S.zones[S.zcam][+id];S.zredraw=+id;S.zmode=z.type;S.zdraft=[]},
+  zundo:()=>{if(S.zdraft.length){S.zdraft.pop()}else{const u=S.zundo.pop();if(!u){toast(T('Nada que deshacer'));return 1}const Z=S.zones[S.zcam];if(u.op=='add')Z.pop();if(u.op=='del')Z.splice(u.i,0,u.z);if(u.op=='redraw')Z[u.i].pts=u.pts;S.zpend=Math.max(0,S.zpend-1)}},
+  zsave:()=>{toast(T('{n} cambios guardados',{n:S.zpend}));S.zpend=0;S.zundo=[]},
+  /* analítica */
+  atab:()=>S.atab=id,acam:()=>{S.acam=id},adet:()=>S.adet=+id,
+  aset:()=>{const [i,v]=id.split('|');(S.anl[S.acam]=S.anl[S.acam]||{})[i]=v;S.adet=+i},
+  aapply:()=>{const v=$('#aprof').value;if(S.acam.startsWith('g:')){(S.agrpProf=S.agrpProf||{})[S.acam]=v;S.cams.filter(c=>c.g==S.acam.slice(2)).forEach(c=>{c.prof=v;delete S.anl[c.id]})}else camById(S.acam).prof=v;delete S.anl[S.acam];toast(T('Perfil aplicado'))},
+  newGrp:()=>{modal(`<h2>${T('Nuevo grupo')}</h2><form id="fgrp" class="grid" style="gap:12px">${F('Nombre del grupo','<input id="gn" required>')}<div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-close>${T('Cancelar')}</button><button class="btn pri">${T('Crear')}</button></div></form>`);return 1},
+  /* layouts */
+  newLay:()=>{S.layouts.push({n:T('Layout {n}',{n:S.layouts.length+1}),c:[]});S.layEdit=S.layouts.length-1},editLay:()=>{S.layEdit=+id;S.layBak=JSON.stringify(S.layouts[+id])},
+  delLay:()=>{S.layouts.splice(+id,1);toast(T('Layout eliminado'))},wall:()=>{toast(T('Abriendo «{l}» en el video wall',{l:T(S.layouts[id].n)}));return 1},
+  layBack:()=>{if(S.layBak)S.layouts[S.layEdit]=JSON.parse(S.layBak);S.layBak=null;S.layEdit=null},
+  laySave:()=>{const n=$('[data-f=layName]')?.value.trim();if(!n){toast(T('El nombre es obligatorio'));return 1}S.layouts[S.layEdit].n=n;S.layEdit=null;S.layBak=null;toast(T('Layout guardado'))},
+  layAdd:()=>{const L=S.layouts[S.layEdit];document.querySelectorAll('[data-lc]:checked:not(:disabled)').forEach(x=>L.c.push(x.dataset.lc))},
+  tileDel:()=>{S.layouts[S.layEdit].c.splice(+id,1)},
+  /* pruebas */
+  newTest:()=>{testDrawer();return 1},viewTest:()=>{resultDrawer(S.tests[+id]);return 1},
+  /* servidores VMS */
+  vref:()=>{toast(T('Lista actualizada'));return 1},newVms:()=>{vmsDrawer({n:'',prov:'NX_WITNESS',url:'',app:'',desc:''},true);return 1},editVms:()=>{vmsDrawer(S.vms[+id],false);return 1},
+  delVms:()=>{const v=S.vms[+id];modal(`<h2>${T('¿Eliminar {s}?',{s:esc(v.n)})}</h2><p class="sub">${T('Sus cámaras dejarán de recibir video de este servidor.')}</p><div class="row" style="justify-content:flex-end"><button class="btn" data-close>${T('Cancelar')}</button><button class="btn pri" data-close data-act="delVmsOk" data-id="${id}">${T('Eliminar')}</button></div>`);return 1},
+  delVmsOk:()=>{S.vms.splice(+id,1);toast(T('Servidor VMS eliminado'))},
+  vtest:()=>{const v=S.vms[+id];toast(v.conn=='ok'&&v.on?T('Conexión correcta con {s}',{s:v.n}):T('No se pudo conectar con {s}',{s:v.n}));return 1},
+  vtestDr:()=>{toast(T('Conexión correcta · 42 ms'));return 1},vmsSaveTest:()=>{DR.tested=true;if(DR.save()!==false)closeDrawer()},
+  /* modelos */
+  editModel:()=>{const [g,m]=id.split('|');modelDrawer(S.MODELS[g][1][m]);return 1},mprev:()=>{S.mpend++;toast(T('Versión anterior restaurada: queda pendiente'))},
+  mapply:()=>{toast(T('{n} cambios aplicados',{n:S.mpend}));S.mpend=0},
+  /* acceso */
+  agroup:()=>{const A=S.access[S.clients[S.selCli].n];A.groups=A.groups.includes(id)?A.groups.filter(x=>x!=id):[...A.groups,id]},
+  accSave:()=>{toast(T('Acceso guardado'));return 1},
+  /* reciclaje y licencia */
+  recSave:()=>{toast(T('Configuración de reciclaje guardada'));return 1},
+  licLoad:()=>{const f=$('#licf');if(!f.files[0]){toast(T('Elige primero un archivo .lic o .licpack'));return 1}toast(T('Licencia {f} validada',{f:f.files[0].name}));return 1},
+  locked:()=>{toast(T('Esta sección está bloqueada en la maqueta'));return 1},goRep:()=>{location.hash='reportes';return 1},
+  drange:()=>S.dash.range=id,dser:()=>{const o=S.dash.off;S.dash.off=o.includes(id)?o.filter(x=>x!=id):[...o,id]},
+  rsel:()=>{S.rep.sel=+id;S.rep.page=0},rpage:()=>S.rep.page=+id,
+  rgen:()=>{S.rep.prm.cut=nowCut();toast(T('Vista previa actualizada'))},
+  rprint:()=>{S.rep.prm.cut=nowCut();const R=REPS[S.rep.sel];S.rep.hist.unshift([S.rep.sel,R.id=='placa'?S.rep.prm.placa:R.id=='busqueda'?S.rep.prm.q:R.id=='alerta'?S.rep.prm.cam:S.rep.prm.mes,S.users[0].u,S.rep.prm.cut]);render();setTimeout(()=>{try{window.print()}catch(err){toast(T('No se pudo abrir la impresión'))}},60);return 1},
+  /* alertas */
+  selCli:()=>S.selCli=+id,selProv:()=>S.selProv=id,
+  provAll:()=>{S.provs.forEach(p=>p.on=id=='1');toast(T(id=='1'?'Todos los proveedores encendidos':'Todos los proveedores apagados'))},
+  runRecy:()=>{toast(T('Reciclaje en ejecución: se liberarán ~2.4 TB'));return 1},
+  exp:()=>{toast(T('Exportación lista (CSV)'));return 1},
+  restart:()=>{modal(`<h2>${T('¿Reiniciar {s}?',{s:S.srvs[id].n})}</h2><p class="sub">${T('Los canales pasarán al servidor de respaldo durante 2 a 3 minutos.')}</p><div class="row" style="justify-content:flex-end"><button class="btn" data-close>${T('Cancelar')}</button><button class="btn pri" data-close data-act="toastOk">${T('Reiniciar')}</button></div>`);return 1},
+  toastOk:()=>{toast(T('Reinicio programado'));return 1},
+  copyKey:()=>{navigator.clipboard?.writeText('SV-ENT-7Q4M-K29X').then(()=>toast(T('Clave copiada')),()=>toast(T('No se pudo copiar')));return 1},
+  newList:()=>{modal(`<h2>${T('Nueva lista LPR')}</h2><p class="sub">${T('Define su nombre y la acción al coincidir')}</p><form id="fl" class="grid" style="gap:12px">${F('Nombre','<input id="ln" required>')}${F('Acción',S_(['Alerta crítica','Alerta alta','Abrir pluma','Solo registro'],'Alerta crítica','id="la"'))}<div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-close>${T('Cancelar')}</button><button class="btn pri">${T('Crear lista')}</button></div></form>`);return 1},
+ };
+ if(A[a]){if(A[a]()!==1)render()}
+});
+const confirmLeave=()=>{toast(T('Guarda o deshaz los cambios antes de cambiar de cámara'));return false};
+function zClose(){const d=S.zdraft;if(d.length<2)return;const Z=S.zones[S.zcam]||(S.zones[S.zcam]=[]);
+ if(S.zredraw!=null){S.zundo.push({op:'redraw',i:S.zredraw,pts:Z[S.zredraw].pts});Z[S.zredraw].pts=d.slice();S.zredraw=null}
+ else{const n=Z.filter(z=>z.type==S.zmode).length+1;Z.push({name:T(S.zmode)+' '+n,type:S.zmode,pts:d.slice()});S.zundo.push({op:'add'})}
+ S.zpend++;S.zdraft=[];S.zmode=null;render();toast(T('Zona marcada'))}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeModal();closeDrawer();$('#dd')?.classList.remove('open');app.classList.remove('mob');if(S.zmode){S.zmode=null;S.zdraft=[];render()}}
+ if((e.key=='Enter'||e.key==' ')&&e.target.matches('[role=button][data-act]')){e.preventDefault();e.target.click()}});
+document.addEventListener('change',e=>{const t=e.target,a=t.dataset.act,id=t.dataset.id;
+ if(a=='listAct'){S.lists.find(l=>l.id==id).act=t.value;render();toast(T('Acción actualizada'))}
+ if(a=='ctype'){camById(id).type=t.value;toast(T(t.value=='lpr'?'Cámara marcada con LPR':'Cámara marcada como solo video'));render()}
+ if(a=='langSel'){lang=t.value;store.set('lang',lang);render()}
+ if(a=='zips'){camById(S.zcam).ips=t.value;S.zpend++;render()}
+ if(a=='ztype'){S.zones[S.zcam][id].type=t.value;S.zpend++;render()}
+ if(t.dataset.rp){S.rep.prm[t.dataset.rp]=t.dataset.rp=='placa'?t.value.toUpperCase():t.value;render()}
+ if(a=='vsort'){S.vsort=t.value;render()}
+ if(a=='vprov'&&DR){DR.prov=t.value;drawDrawer()}
+ if(a=='awhole'){const A=S.access[S.clients[S.selCli].n];A.servers=t.checked?[...A.servers,id]:A.servers.filter(x=>x!=id);render()}
+ if(a=='acamx'){const A=S.access[S.clients[S.selCli].n];A.cams=t.checked?[...A.cams,id]:A.cams.filter(x=>x!=id)}
+ if(t.dataset.rec){S.rec[t.dataset.rec]=t.value;if(t.tagName=='INPUT'&&t.type!='time')render()}
+ if(a=='pall'){S.profiles[S.selProf].all=t.checked;render()}
+ if(a=='teamCli'){S.teamCli=+t.value;render()}
+ if(a=='lvms'){S.lvms=t.value;render()}
+ if(a=='perm'){const [g,p]=id.split('-');S.clients[S.selCli].grp[g][1][p]=t.checked?1:0;toast(T('Permiso actualizado'))}
+ if(t.dataset.f=='file'&&t.files[0]){DR.vals.file=t.files[0].name;t.closest('.drop').querySelector('b').textContent=t.files[0].name}
+ if(t.dataset.zf=='name'){S.zones[S.zcam][id].name=t.value;S.zpend++;render()}
+ if(t.id=='csv'&&t.files[0]){t.files[0].text().then(txt=>{const L=S.lists.find(l=>l.id==S.selList);let n=0;txt.split(/\r?\n/).forEach(line=>{const [p,r,v]=line.split(',').map(s=>(s||'').trim());if(p&&!/placa|plate/i.test(p)){L.plates.unshift({p:p.toUpperCase(),r:r||'Importada',v:v||'—',a:today(),e:'Sin vencimiento'});n++}});render();toast(T('{n} placas importadas',{n}))})}
+ if(t.id=='licf'&&t.files[0]){const n=$('#licName');if(n)n.textContent=t.files[0].name}
+});
+document.addEventListener('input',e=>{const t=e.target;
+ if(DR&&t.closest('#drawer')&&t.dataset.f&&t.type!='file')DR.vals[t.dataset.f]=t.value;
+ const refocus=sel=>{const pos=t.selectionStart;render();const q=$(sel);if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(err){}}};
+ if(t.id=='q'){S.q=t.value;refocus('#q')}
+ if(t.dataset.q=='ufil'){S.uq=t.value;refocus('[data-q=ufil]')}
+ if(t.dataset.q=='cfil'){S.cq=t.value;refocus('[data-q=cfil]')}
+ if(t.dataset.q=='lay'){S.lq=t.value;refocus('[data-q=lay]')}
+ if(t.dataset.q=='vms'){S.vq=t.value;refocus('[data-q=vms]')}
+ if(t.dataset.q=='acl'){S.aclq=t.value;refocus('[data-q=acl]')}
+ if(t.dataset.q=='acam'){S.acq=t.value;refocus('[data-q=acam]')}
+ if(t.dataset.q=='prof'){S.pq=t.value;refocus('[data-q=prof]')}
+ if(t.dataset.act=='ret'){S.ret[t.dataset.id].d=+t.value;$('#rd'+t.dataset.id).textContent=T('{n} días',{n:t.value})}
+ if(t.dataset.act=='conf'){$('#confV').textContent=t.value+'%'}
+});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id=='addPlate'){const p=$('#np').value.trim().toUpperCase();if(!p)return;S.lists.find(l=>l.id==S.selList).plates.unshift({p,r:$('#nr').value.trim()||'Sin motivo',v:$('#nv').value.trim()||'—',a:today(),e:'Sin vencimiento'});render();toast(T('Placa agregada'));$('#np').focus()}
+ if(f.id=='fl'){const nid='l'+Date.now();S.lists.push({id:nid,name:$('#ln').value.trim(),color:'#7c8bb0',act:$('#la').value,on:true,desc:'Lista personalizada.',plates:[]});S.selList=nid;closeModal();render();toast(T('Lista creada'))}
+ if(f.id=='fuser'){const v=k=>f.querySelector(`[data-f=${k}]`).value.trim();const prof=[...f.querySelectorAll('[data-np]')].filter(x=>x.checked).map(x=>x.dataset.np);if(!prof.length){toast(T('Elige al menos un perfil'));return}if(S.users.some(u=>u.u==v('u'))){toast(T('Ese usuario ya existe'));return}S.users.unshift({u:v('u'),n:v('n'),ln:v('ln'),e:v('e'),type:v('type'),cli:v('cli'),prof,on:true});S.addUser=false;render();toast(T('Usuario creado'))}
+ if(f.id=='fprof'){S.profiles.push({n:$('#pfn').value.trim(),mu:false,secs:['Eventos'],all:false,groups:[],cams:[]});S.selProf=S.profiles.length-1;closeModal();render();toast(T('Perfil creado'))}
+ if(f.id=='fgrp'){S.agrp.push($('#gn').value.trim());S.atab='groups';S.acam='g:'+$('#gn').value.trim();closeModal();render();toast(T('Grupo creado'))}
+});
+/* drag and drop in the layout editor */
+let dragSrc=null;
+document.addEventListener('dragstart',e=>{const t=e.target.closest('[data-tile],[data-cam]');if(!t)return;dragSrc=t.dataset.tile!=null?{tile:+t.dataset.tile}:{cam:t.dataset.cam};e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','x')}catch(err){}});
+document.addEventListener('dragover',e=>{if(dragSrc&&e.target.closest('[data-tile]')){e.preventDefault();e.target.closest('[data-tile]').classList.add('over')}});
+document.addEventListener('dragleave',e=>{e.target.closest?.('[data-tile]')?.classList.remove('over')});
+document.addEventListener('drop',e=>{const t=e.target.closest('[data-tile]');if(!t||!dragSrc)return;e.preventDefault();const L=S.layouts[S.layEdit];const to=+t.dataset.tile;
+ if(dragSrc.tile!=null){const a=L.c[dragSrc.tile],b2=L.c[to];if(to>=L.c.length){L.c.splice(dragSrc.tile,1);L.c.push(a)}else{L.c[dragSrc.tile]=b2;L.c[to]=a}}
+ else if(!L.c.includes(dragSrc.cam)){if(to<L.c.length)L.c[to]=dragSrc.cam;else L.c.push(dragSrc.cam)}else toast(T('Esa cámara ya está en el layout'));
+ dragSrc=null;render()});
+const th=store.get('theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+document.documentElement.dataset.theme=th;
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,q=c;while(q=q.previousElementSibling)i+=q.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
+go();
+}
+</script>
+</body>
+</html>
